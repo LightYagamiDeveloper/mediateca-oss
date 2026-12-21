@@ -40,6 +40,8 @@ jobs:
         run: dotnet tool install --global dotnet-sonarscanner
 
       - name: Avvia analisi
+        # Dependabot non riceve i secret: salta la scansione invece di fallire.
+        if: github.actor != 'dependabot[bot]'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: >-
@@ -56,6 +58,7 @@ jobs:
           dotnet test Mediateca.slnx --no-build -c Release --results-directory coverage-results --results-directory-layout per-module -- --coverlet --coverlet-output-format opencover --coverlet-file-prefix coverage
 
       - name: Pubblica analisi
+        if: github.actor != 'dependabot[bot]'
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: dotnet sonarscanner end /d:sonar.token="$env:SONAR_TOKEN"
