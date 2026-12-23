@@ -13,6 +13,18 @@ streaming, bot Telegram e backup.
 Il progetto è in .NET 11 con licenza **AGPL-3.0-or-later** e **non è affiliato a
 teledisk.net** né supportato dagli autori dell'originale.
 
+## Indice
+
+- [Stato dell'implementazione](#stato-dellimplementazione)
+- [Requisiti](#requisiti)
+- [Installazione e uso](#installazione-e-uso)
+- [Architettura](#architettura)
+- [Compilazione e test](#compilazione-e-test)
+- [Struttura](#struttura)
+- [Sicurezza](#sicurezza)
+- [Contribuire e licenza](#contribuire-e-licenza)
+- [Crediti](#crediti)
+
 ## Stato dell'implementazione
 
 | Ambito | Stato |
@@ -118,7 +130,8 @@ tools/                   smoke.ps1
 ## Contribuire e licenza
 
 Regole in [CONTRIBUTING.md](CONTRIBUTING.md), codice di condotta in
-[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Licenza AGPL-3.0-or-later, testo in
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), modifiche in
+[CHANGELOG.md](CHANGELOG.md). Licenza AGPL-3.0-or-later, testo in
 [LICENSE](LICENSE); dipendenze in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Crediti
