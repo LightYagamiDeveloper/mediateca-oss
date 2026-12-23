@@ -1,4 +1,28 @@
+---
+repo: LightYagamiDeveloper/mediateca-oss
+tags: [roadmap]
+---
 # Roadmap
+
+## Obiettivo
+Reimplementazione indipendente di Teledisk 1.7: catalogo di una libreria media su Telegram con database locale, server HTTP/WebDAV, streaming, bot Telegram e backup.
+
+## In corso
+- PR #43 aperta: pulizia della configurazione SonarCloud.
+- Patch .NET disponibili da applicare (Avalonia 12.2.2 e altre).
+
+## Problemi noti
+- L'import del database mobile richiede un file di esempio che non c'è.
+- MTProto non è mai stato provato contro il servizio reale.
+- Streaming e upload non usano ancora la coda di trasferimento.
+
+## Blocchi
+- Credenziali Telegram reali (ApiId/ApiHash) per la prova end-to-end.
+- File di esempio `mediateca_media*.db`.
+- Token dei bot Telegram.
+
+## Prossimi passi aggiuntivi
+- Major arretrate: applicare le patch .NET disponibili e ricontrollare con `dotnet list package --outdated`.
 
 Stato reale al 2026-11-21. Il confronto modulo per modulo con l'originale è in
 [docs/PARITA.md](docs/PARITA.md); qui sono elencati solo i lavori rimasti, in
