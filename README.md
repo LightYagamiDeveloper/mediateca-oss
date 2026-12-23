@@ -1,7 +1,7 @@
 # Mediateca
 
-[![CI](https://img.shields.io/github/actions/workflow/status/LightYagami28/mediateca-oss/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/LightYagami28/mediateca-oss/actions/workflows/ci.yml)
-[![CodeQL](https://img.shields.io/github/actions/workflow/status/LightYagami28/mediateca-oss/codeql.yml?branch=main&style=flat-square&label=CodeQL)](https://github.com/LightYagami28/mediateca-oss/actions/workflows/codeql.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/mediateca-oss/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/LightYagamiDeveloper/mediateca-oss/actions/workflows/ci.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/mediateca-oss/codeql.yml?branch=main&style=flat-square&label=CodeQL)](https://github.com/LightYagamiDeveloper/mediateca-oss/actions/workflows/codeql.yml)
 [![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet)](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/overview)
 [![Licenza](https://img.shields.io/badge/licenza-AGPL--3.0--or--later-3f4f74?style=flat-square)](LICENSE)
 
@@ -35,6 +35,33 @@ teledisk.net** né supportato dagli autori dell'originale.
 Confronto dettagliato con l'originale: [docs/PARITA.md](docs/PARITA.md).
 Architettura: [ARCHITECTURE.md](ARCHITECTURE.md). Priorità: [ROADMAP.md](ROADMAP.md).
 
+## Requisiti
+
+- .NET SDK 11 (`TargetFramework` `net11.0` in `Directory.Build.props`).
+- Windows, Linux o macOS per CLI e server; l'interfaccia Avalonia è
+  multipiattaforma.
+
+## Installazione e uso
+
+```sh
+dotnet restore Mediateca.slnx
+dotnet build Mediateca.slnx -c Release
+
+# interfaccia desktop (Avalonia)
+dotnet run --project src/Mediateca.Ui/Mediateca.Ui.csproj
+
+# CLI
+dotnet run --project src/Mediateca.Cli/Mediateca.Cli.csproj -- doctor
+```
+
+Comandi della CLI (`mediateca --help`): `doctor` (report ambiente), `db` (crea o
+aggiorna il database), `settings [show|set|password]`, `scan <directory>`
+(cataloga una cartella locale), `backup [--keep N] [--drive]` (zip della
+cartella dati, opzionalmente su Google Drive), `serve [--port N] [--bind A]`
+(server HTTP/WebDAV). Variabili d'ambiente lette dal programma: vedi
+[.env.example](.env.example) (`MEDIATECA_HOME`, `MEDIATECA_BIND`, `MEDIATECA_PORT`,
+`MEDIATECA_API_TOKEN`, token Telegram, chiave TMDB, credenziali Google Drive).
+
 ## Architettura
 
 | Progetto | Responsabilità |
@@ -58,7 +85,25 @@ dotnet list Mediateca.slnx package --vulnerable --include-transitive
 ```
 
 Build e test attuali: zero errori e zero avvisi, 172 test superati (149 core e
-23 UI).
+23 UI). Dettagli su come riprodurre i job Windows e Linux in
+[docs/TESTING.md](docs/TESTING.md).
+
+## Struttura
+
+```
+src/Mediateca.Core/      dominio, percorsi, impostazioni, cifratura
+src/Mediateca.Data/      SQLite: migrazioni, catalogo, code, import
+src/Mediateca.Media/     nomi file, NFO, copertine, scraper TMDB/MusicBrainz
+src/Mediateca.Backup/    backup compressi con ritenzione
+src/Mediateca.Server/    API JSON, WebDAV, streaming Range
+src/Mediateca.Telegram/  bot Telegram
+src/Mediateca.Mtproto/   client MTProto
+src/Mediateca.Ui/        interfaccia Avalonia
+src/Mediateca.Cli/       comandi a riga di comando
+tests/                   Mediateca.Tests (core) e Mediateca.Ui.Tests
+docs/                    architettura, parità, test, ADR
+tools/                   smoke.ps1
+```
 
 ## Sicurezza
 
@@ -75,3 +120,10 @@ Build e test attuali: zero errori e zero avvisi, 172 test superati (149 core e
 Regole in [CONTRIBUTING.md](CONTRIBUTING.md), codice di condotta in
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Licenza AGPL-3.0-or-later, testo in
 [LICENSE](LICENSE); dipendenze in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Crediti
+
+Reimplementazione indipendente di Teledisk 1.7 (<https://teledisk.net>),
+applicazione originale proprietaria; nessuna affiliazione né supporto da parte
+degli autori dell'originale. Ringraziamenti al software libero usato in
+[ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
