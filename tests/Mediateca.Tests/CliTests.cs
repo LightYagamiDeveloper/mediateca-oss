@@ -16,7 +16,7 @@ public sealed class CliTests
             Directory.CreateDirectory(directory);
             Environment.SetEnvironmentVariable(MediatecaPaths.HomeVariable, directory);
 
-            Assert.Equal(0, Mediateca.Cli.Program.Main(["db"]));
+            Assert.Equal(0, await Mediateca.Cli.Program.Main(["db"]));
             Assert.True(File.Exists(Path.Combine(directory, "database.db")));
         }
         finally
@@ -31,7 +31,7 @@ public sealed class CliTests
                 }
                 catch (IOException)
                 {
-                    await Task.Delay(50);
+                    await Task.Delay(50, TestContext.Current.CancellationToken);
                 }
             }
         }
