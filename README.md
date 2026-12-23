@@ -2,7 +2,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/mediateca-oss/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/LightYagamiDeveloper/mediateca-oss/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/mediateca-oss/codeql.yml?branch=main&style=flat-square&label=CodeQL)](https://github.com/LightYagamiDeveloper/mediateca-oss/actions/workflows/codeql.yml)
-[![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet)](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/overview)
+[![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?style=flat-square&logo=dotnet)](https://learn.microsoft.com/dotnet/core/whats-new/dotnet-11/overview) ![Linguaggio](https://img.shields.io/badge/Linguaggio-C%23-512BD4)
 [![Licenza](https://img.shields.io/badge/licenza-AGPL--3.0--or--later-3f4f74?style=flat-square)](LICENSE)
 
 Reimplementazione indipendente e scritta a mano dell'applicazione desktop
