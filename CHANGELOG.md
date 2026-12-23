@@ -37,6 +37,7 @@ versioni seguono
 
 ### Modificato
 
+- README: indice dei contenuti e link a `CHANGELOG.md`.
 - Il comando `backup` usa `LocalBackupTarget`; gli archivi si chiamano `mediateca-backup-<data>.zip`.
 
 ### Corretto
