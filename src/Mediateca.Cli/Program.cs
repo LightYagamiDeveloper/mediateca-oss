@@ -31,7 +31,7 @@ public static class Program
         """;
 
     /// <summary>Process entry point.</summary>
-    public static int Main(string[] args)
+    public static async Task<int> Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
 
@@ -49,8 +49,8 @@ public static class Program
                 "db" => Commands.DatabaseInit(),
                 "settings" => Commands.Settings(args[1..]),
                 "scan" => Commands.Scan(args[1..]),
-                "backup" => Commands.Backup(args[1..]).GetAwaiter().GetResult(),
-                "serve" => Commands.Serve(args[1..]).GetAwaiter().GetResult(),
+                "backup" => await Commands.Backup(args[1..]),
+                "serve" => await Commands.Serve(args[1..]),
                 _ => Fail($"Unknown command '{args[0]}'."),
             };
         }
