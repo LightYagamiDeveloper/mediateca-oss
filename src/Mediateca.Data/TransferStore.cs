@@ -54,7 +54,9 @@ public sealed class TransferStore(MediatecaDatabase database)
         return reader.Read() ? Read(reader) : null;
     }
 
-    public IReadOnlyList<TransferJob> List(string? state = null)
+    public IReadOnlyList<TransferJob> List() => List(null);
+
+    public IReadOnlyList<TransferJob> List(string? state)
     {
         using var connection = database.Open();
         using var command = connection.CreateCommand();

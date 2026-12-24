@@ -8,13 +8,15 @@ public sealed record ImportReport(int Added, int Skipped, long Bytes, int Alread
 
 public sealed class LocalImportService(MediatecaDatabase database)
 {
-    public const long LocalChannelId = -1;
+    public static long LocalChannelId { get; } = -1;
 
-    public const string LocalChannelTitle = "Import locale";
+    public static string LocalChannelTitle { get; } = "Import locale";
 
     private readonly SqliteMediaStore _store = new(database);
 
-    public Task<ImportReport> ImportFolderAsync(string folder, CancellationToken cancellationToken = default)
+    public Task<ImportReport> ImportFolderAsync(string folder) => ImportFolderAsync(folder, CancellationToken.None);
+
+    public Task<ImportReport> ImportFolderAsync(string folder, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(folder);
         var root = Path.GetFullPath(folder);

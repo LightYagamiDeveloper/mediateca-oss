@@ -58,7 +58,7 @@ public sealed class ServerService : IHostedService, IAsyncDisposable
 
     public async Task StartAsync(CancellationToken cancellationToken)
     {
-        _app = MediatecaServer.Build(_options, _database, fileSource: _fileSource);
+        _app = MediatecaServer.Build(_options, _database, contentRoot: null, fileSource: _fileSource);
         await _app.StartAsync(cancellationToken).ConfigureAwait(false);
         var scheme = _options.UseHttps ? Uri.UriSchemeHttps : Uri.UriSchemeHttp;
         Url = new Uri(_app.Urls.FirstOrDefault() ?? $"{scheme}://{_options.BindAddress}:{_options.Port}");

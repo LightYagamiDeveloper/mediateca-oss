@@ -279,17 +279,25 @@ public sealed class TelegramTests
 
     private sealed class FakeCatalog : IBotCatalog
     {
-        public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<CatalogHit>>(
+        public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(query);
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(limit);
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult<IReadOnlyList<CatalogHit>>(
             [
                 new CatalogHit { Title = "Film 1", SizeBytes = 1000, Kind = "Film" },
                 new CatalogHit { Title = "Film 2", SizeBytes = 2000, Kind = "Serie" },
             ]);
+        }
     }
 
     private sealed class FakeStatistics : IBotStatistics
     {
-        public Task<BotStats> ReadAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult(new BotStats(2, 3000, 1));
+        public Task<BotStats> ReadAsync(CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(new BotStats(2, 3000, 1));
+        }
     }
 }

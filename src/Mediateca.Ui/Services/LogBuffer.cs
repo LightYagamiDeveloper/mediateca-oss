@@ -10,12 +10,17 @@ public sealed record LogEntry(DateTimeOffset At, string Level, string Message)
 
 public sealed class LogBuffer : ILoggerProvider
 {
-    public const int DefaultCapacity = 500;
+    public static int DefaultCapacity { get; } = 500;
 
     private readonly Lock _gate = new();
     private readonly Queue<LogEntry> _entries = new();
 
-    public LogBuffer(int capacity = DefaultCapacity)
+    public LogBuffer()
+        : this(DefaultCapacity)
+    {
+    }
+
+    public LogBuffer(int capacity)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
         Capacity = capacity;
@@ -29,6 +34,7 @@ public sealed class LogBuffer : ILoggerProvider
 
     public void Dispose()
     {
+        // Il buffer vive in memoria: nessuna risorsa non gestita da rilasciare.
     }
 
     private void Add(DateTimeOffset at, string level, string message)
@@ -50,19 +56,30 @@ public sealed class LogBuffer : ILoggerProvider
     private sealed class BufferLogger(LogBuffer buffer) : ILogger
     {
         public IDisposable? BeginScope<TState>(TState state)
-            where TState : notnull => null;
+            where TState : notnull => new LogScope(state);
 
-        public bool IsEnabled(LogLevel logLevel) => true;
+        public bool IsEnabled(LogLevel logLevel) => logLevel != LogLevel.None;
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {
+            var level = eventId.Id == 0 ? logLevel.ToString() : $"{logLevel}#{eventId.Id}";
             if (exception is not null)
             {
-                buffer.Add(DateTimeOffset.Now, logLevel.ToString(), formatter(state, exception) + " | " + exception.Message);
+                buffer.Add(DateTimeOffset.Now, level, formatter(state, exception) + " | " + exception.Message);
                 return;
             }
 
-            buffer.Add(DateTimeOffset.Now, logLevel.ToString(), formatter(state, exception));
+            buffer.Add(DateTimeOffset.Now, level, formatter(state, exception));
+        }
+
+        private sealed class LogScope(object state) : IDisposable
+        {
+            public object State { get; } = state;
+
+            public void Dispose()
+            {
+                // Lo scope è solo informativo: non possiede risorse da rilasciare.
+            }
         }
     }
 }

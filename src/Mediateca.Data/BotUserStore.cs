@@ -9,13 +9,20 @@ public sealed class BotUserStore
     private readonly MediatecaDatabase _database;
     private readonly HashSet<long> _bootstrapAdmins;
 
-    public BotUserStore(MediatecaDatabase database, IEnumerable<long>? bootstrapAdmins = null)
+    public BotUserStore(MediatecaDatabase database)
+        : this(database, null)
+    {
+    }
+
+    public BotUserStore(MediatecaDatabase database, IEnumerable<long>? bootstrapAdmins)
     {
         _database = database ?? throw new ArgumentNullException(nameof(database));
         _bootstrapAdmins = [.. bootstrapAdmins ?? []];
     }
 
-    public BotUser Touch(long userId, string? username, DateTimeOffset? now = null)
+    public BotUser Touch(long userId, string? username) => Touch(userId, username, null);
+
+    public BotUser Touch(long userId, string? username, DateTimeOffset? now)
     {
         var seen = (now ?? DateTimeOffset.UtcNow).UtcDateTime.ToString("O", CultureInfo.InvariantCulture);
         using var connection = _database.Open();
@@ -55,7 +62,9 @@ public sealed class BotUserStore
         return command.ExecuteNonQuery() > 0;
     }
 
-    public IReadOnlyList<BotUser> List(int limit = 50)
+    public IReadOnlyList<BotUser> List() => List(50);
+
+    public IReadOnlyList<BotUser> List(int limit)
     {
         using var connection = _database.Open();
         using var command = connection.CreateCommand();

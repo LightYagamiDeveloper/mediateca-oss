@@ -93,6 +93,7 @@ public sealed class TelegramBotPoolTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             var bot = request.RequestUri!.AbsolutePath.Split('/')[1]["bot".Length..].Split(':')[0];
             Bots.Add(bot);
             var body = Limited.Contains(bot)

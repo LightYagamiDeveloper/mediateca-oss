@@ -58,10 +58,12 @@ public partial class MainWindow : Window
 
     private static void OnThemeChanged(object? sender, Avalonia.Styling.ThemeVariant variant)
     {
-        if (Application.Current is not null)
+        if (sender is not ThemeService || Application.Current is not { } app)
         {
-            Application.Current.RequestedThemeVariant = variant;
+            return;
         }
+
+        app.RequestedThemeVariant = variant;
     }
 
     private static T Resolve<T>()

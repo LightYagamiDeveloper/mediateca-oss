@@ -70,7 +70,7 @@ public sealed class ScraperTests
         using var http = new HttpClient(new IncompleteMusicBrainzHandler());
         var scraper = new MusicBrainzScraper(http);
 
-        var results = await scraper.SearchAsync(MediaKind.Music, "senza-id", cancellationToken: TestContext.Current.CancellationToken);
+        var results = await scraper.SearchAsync(MediaKind.Music, "senza-id", null, TestContext.Current.CancellationToken);
 
         Assert.Empty(results);
     }
@@ -149,6 +149,7 @@ public sealed class ScraperTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             LastUrl = request.RequestUri;
             const string json = """{"results":[{"id":1,"title":"FilmNotte","release_date":"2021-05-01"}]}""";
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
@@ -176,6 +177,7 @@ public sealed class ScraperTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            cancellationToken.ThrowIfCancellationRequested();
             LastUrl = request.RequestUri;
             var json = """
                 {"created":"2020-01-01T00:00:00Z","count":1,"offset":0,

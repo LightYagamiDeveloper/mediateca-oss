@@ -11,7 +11,7 @@ namespace Mediateca.Mtproto;
 
 public sealed class MtprotoOptions
 {
-    public const string SectionName = "Mtproto";
+    public static string SectionName { get; } = "Mtproto";
 
     public int ApiId { get; set; }
 
@@ -43,7 +43,7 @@ public sealed class TelegramMediaSource : IMediaFileSource, IAsyncDisposable
 
     public bool IsConfigured => _options.ApiId > 0 && _options.ApiHash.Length > 0;
 
-    public async Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken = default)
+    public async Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken)
     {
         if (!IsConfigured || _options.CacheDirectory.Length == 0)
         {
@@ -64,7 +64,9 @@ public sealed class TelegramMediaSource : IMediaFileSource, IAsyncDisposable
         return new MediaStream(stream, stream.Length, ContentTypeFor(item.Extension));
     }
 
-    public async Task<ImportSummary> ImportChannelAsync(string username, CancellationToken cancellationToken = default)
+    public Task<ImportSummary> ImportChannelAsync(string username) => ImportChannelAsync(username, CancellationToken.None);
+
+    public async Task<ImportSummary> ImportChannelAsync(string username, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -154,7 +156,11 @@ public sealed class TelegramMediaSource : IMediaFileSource, IAsyncDisposable
         return (1, size);
     }
 
-    public async Task<MediaItem> UploadAsync(long channelId, string filePath, string? caption = null, CancellationToken cancellationToken = default)
+    public Task<MediaItem> UploadAsync(long channelId, string filePath) => UploadAsync(channelId, filePath, null, CancellationToken.None);
+
+    public Task<MediaItem> UploadAsync(long channelId, string filePath, string? caption) => UploadAsync(channelId, filePath, caption, CancellationToken.None);
+
+    public async Task<MediaItem> UploadAsync(long channelId, string filePath, string? caption, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -183,10 +189,16 @@ public sealed class TelegramMediaSource : IMediaFileSource, IAsyncDisposable
         Log.FileUploaded(_logger, file.Name, channel.Title);
         return item;
 
-        void Progress(long sent, long total) => cancellationToken.ThrowIfCancellationRequested();
+        void Progress(long sent, long total)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            _logger.LogDebug("Caricamento MTProto in corso: {Sent}/{Total} byte", sent, total);
+        }
     }
 
-    public async Task<int> ImportAddressBookAsync(CancellationToken cancellationToken = default)
+    public Task<int> ImportAddressBookAsync() => ImportAddressBookAsync(CancellationToken.None);
+
+    public async Task<int> ImportAddressBookAsync(CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {

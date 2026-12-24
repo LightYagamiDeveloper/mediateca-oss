@@ -8,8 +8,9 @@ public sealed class BotCatalogAdapter(MediatecaDatabase database) : IBotCatalog
 {
     private readonly SqliteMediaStore _store = new(database);
 
-    public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         var hits = _store.Search(query.Trim(), null, Math.Clamp(limit, 1, 50))
             .Select(item => new CatalogHit
             {
@@ -37,8 +38,9 @@ public sealed class BotStatisticsAdapter(MediatecaDatabase database) : IBotStati
 {
     private readonly SqliteMediaStore _store = new(database);
 
-    public Task<BotStats> ReadAsync(CancellationToken cancellationToken = default)
+    public Task<BotStats> ReadAsync(CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         var (items, bytes, channels) = _store.Statistics();
         return Task.FromResult(new BotStats(items, bytes, channels));
     }
@@ -48,12 +50,21 @@ public sealed class BotUserDirectoryAdapter(MediatecaDatabase database, IEnumera
 {
     private readonly BotUserStore _store = new(database, bootstrapAdmins);
 
-    public Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken = default) =>
-        Task.FromResult(_store.Touch(userId, username));
+    public Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(_store.Touch(userId, username));
+    }
 
-    public Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken = default) =>
-        Task.FromResult(_store.SetRole(userId, role));
+    public Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(_store.SetRole(userId, role));
+    }
 
-    public Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken = default) =>
-        Task.FromResult(_store.List(limit));
+    public Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return Task.FromResult(_store.List(limit));
+    }
 }

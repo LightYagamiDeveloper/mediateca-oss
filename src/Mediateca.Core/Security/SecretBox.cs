@@ -72,8 +72,11 @@ public sealed class SecretBox
         return Encoding.UTF8.GetString(plain);
     }
 
+    /// <summary>Prova a decifrare, restituendo una stringa vuota se il testo non è valido.</summary>
+    public string TryDecrypt(string payload) => TryDecrypt(payload, "");
+
     /// <summary>Prova a decifrare, restituendo <paramref name="fallback"/> se il testo non è valido.</summary>
-    public string TryDecrypt(string payload, string fallback = "")
+    public string TryDecrypt(string payload, string fallback)
     {
         if (string.IsNullOrEmpty(payload))
         {

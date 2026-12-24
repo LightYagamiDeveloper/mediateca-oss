@@ -60,7 +60,7 @@ public sealed record ServerOptions
 public static class MediatecaServer
 {
     /// <summary>Percorso dell'area WebDAV.</summary>
-    public const string DavPrefix = "/dav";
+    public static string DavPrefix { get; } = "/dav";
 
     /// <summary>Cookie HttpOnly usato dalla miniapp per conservare il token API dopo il POST.</summary>
     internal const string TokenCookie = "mediateca_token";
@@ -119,12 +119,20 @@ public static class MediatecaServer
         }
     }
 
+    /// <summary>Costruisce l'applicazione web con i valori predefiniti di content root e sorgente file.</summary>
+    public static WebApplication Build(ServerOptions options, MediatecaDatabase database) =>
+        Build(options, database, null, null);
+
+    /// <summary>Costruisce l'applicazione web con un content root esplicito.</summary>
+    public static WebApplication Build(ServerOptions options, MediatecaDatabase database, string? contentRoot) =>
+        Build(options, database, contentRoot, null);
+
     /// <summary>Costruisce l'applicazione web.</summary>
     public static WebApplication Build(
         ServerOptions options,
         MediatecaDatabase database,
-        string? contentRoot = null,
-        IMediaFileSource? fileSource = null)
+        string? contentRoot,
+        IMediaFileSource? fileSource)
     {
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(database);
@@ -286,10 +294,14 @@ public static class MediatecaServer
     }
 
     /// <summary>Avvia il server e attende la chiusura.</summary>
+    public static Task RunAsync(ServerOptions options, MediatecaDatabase database) =>
+        RunAsync(options, database, CancellationToken.None);
+
+    /// <summary>Avvia il server e attende la chiusura, con annullamento esplicito.</summary>
     public static async Task RunAsync(
         ServerOptions options,
         MediatecaDatabase database,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken)
     {
         var app = Build(options, database);
         await app.StartAsync(cancellationToken).ConfigureAwait(false);

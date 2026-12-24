@@ -124,7 +124,13 @@ public sealed class SqliteMediaStore
     }
 
     /// <summary>Cerca elementi per parte del nome o del titolo.</summary>
-    public IReadOnlyList<MediaItem> Search(string text, MediaKind? kind = null, int limit = 100)
+    public IReadOnlyList<MediaItem> Search(string text) => Search(text, null, 100);
+
+    /// <summary>Cerca elementi filtrando per tipo.</summary>
+    public IReadOnlyList<MediaItem> Search(string text, MediaKind? kind) => Search(text, kind, 100);
+
+    /// <summary>Cerca elementi con limite esplicito.</summary>
+    public IReadOnlyList<MediaItem> Search(string text, MediaKind? kind, int limit)
     {
         using var connection = _database.Open();
         using var command = connection.CreateCommand();

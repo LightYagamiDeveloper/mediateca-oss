@@ -7,14 +7,16 @@ public sealed record MediaStream(Stream Stream, long Length, string ContentType)
 
 public interface IMediaFileSource
 {
-    Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken = default);
+    Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken);
+
+    Task<MediaStream?> OpenReadAsync(MediaItem item) => OpenReadAsync(item, CancellationToken.None);
 }
 
 public sealed class LocalMediaFileSource(string root) : IMediaFileSource
 {
     private readonly string _root = Path.GetFullPath(root);
 
-    public Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken = default)
+    public Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(item);
 

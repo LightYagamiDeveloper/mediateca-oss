@@ -22,10 +22,10 @@ public sealed class SampleCatalogSource(int count = 5_000) : ICatalogSource
         "Rimorso", "Codice interno", "Il commissario", "Sesta stagione",
     ];
 
-    public Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken = default) =>
+    public Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken) =>
         Task.FromResult<IReadOnlyList<CatalogRow>>(BuildRows(cancellationToken));
 
-    public Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken)
     {
         var trimmed = query.Trim();
         var rows = BuildRows(cancellationToken);

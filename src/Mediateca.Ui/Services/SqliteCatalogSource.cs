@@ -9,8 +9,9 @@ public sealed class SqliteCatalogSource(MediatecaDatabase database) : ICatalogSo
     private readonly SqliteMediaStore _store = new(database);
     private Dictionary<long, string> _channels = [];
 
-    public Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         database.Migrate();
         _channels = LoadChannels();
         var rows = _store.Search("", null, 100_000)
@@ -19,8 +20,9 @@ public sealed class SqliteCatalogSource(MediatecaDatabase database) : ICatalogSo
         return Task.FromResult<IReadOnlyList<CatalogRow>>(rows);
     }
 
-    public Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         database.Migrate();
         if (_channels.Count == 0)
         {

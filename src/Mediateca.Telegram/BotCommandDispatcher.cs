@@ -11,7 +11,12 @@ public sealed class BotCommandDispatcher
     private readonly IBotStatistics _statistics;
     private readonly IBotUserDirectory? _users;
 
-    public BotCommandDispatcher(TelegramBotClient client, IBotCatalog catalog, IBotStatistics statistics, IBotUserDirectory? users = null)
+    public BotCommandDispatcher(TelegramBotClient client, IBotCatalog catalog, IBotStatistics statistics)
+        : this(client, catalog, statistics, null)
+    {
+    }
+
+    public BotCommandDispatcher(TelegramBotClient client, IBotCatalog catalog, IBotStatistics statistics, IBotUserDirectory? users)
     {
         _client = client;
         _catalog = catalog;
@@ -70,6 +75,10 @@ public sealed class BotCommandDispatcher
             case "/unblock":
             case "/admin":
                 await HandleAdminAsync(chatId, sender, command, argument, cancellationToken).ConfigureAwait(false);
+                break;
+
+            default:
+                // I comandi sconosciuti vengono ignorati: il bot non risponde agli errori di battitura.
                 break;
         }
     }

@@ -9,7 +9,7 @@ public sealed class MusicBrainzScraper(HttpClient httpClient) : IMediaScraper
 
     public bool IsConfigured => true;
 
-    public async Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year = null, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
 
@@ -90,6 +90,6 @@ public sealed class MusicBrainzScraper(HttpClient httpClient) : IMediaScraper
             ? parsed
             : fallback;
 
-    public Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken = default) =>
+    public Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken) =>
         Task.FromResult<MediaDetails?>(null);
 }

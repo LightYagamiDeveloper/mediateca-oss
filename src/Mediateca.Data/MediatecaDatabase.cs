@@ -13,7 +13,7 @@ namespace Mediateca.Data;
 public sealed class MediatecaDatabase
 {
     /// <summary>Versione dello schema attesa dal codice.</summary>
-    public const int SchemaVersion = 3;
+    public static int SchemaVersion { get; } = 3;
 
     private readonly string _path;
 
@@ -105,13 +105,13 @@ public sealed class MediatecaDatabase
     }
 
     /// <summary>Esegue <c>PRAGMA integrity_check</c> e restituisce l'esito.</summary>
-    public bool CheckIntegrity(out string detail)
+    public IntegrityReport CheckIntegrity()
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA integrity_check;";
-        detail = Convert.ToString(command.ExecuteScalar()) ?? "";
-        return string.Equals(detail, "ok", StringComparison.OrdinalIgnoreCase);
+        var detail = Convert.ToString(command.ExecuteScalar()) ?? "";
+        return new IntegrityReport(string.Equals(detail, "ok", StringComparison.OrdinalIgnoreCase), detail);
     }
 
     private static int ReadUserVersion(SqliteConnection connection)
@@ -122,9 +122,14 @@ public sealed class MediatecaDatabase
     }
 }
 
+/// <summary>Esito del controllo di integrità del database.</summary>
+/// <param name="Healthy">True quando SQLite riporta <c>ok</c>.</param>
+/// <param name="Detail">Messaggio restituito da <c>PRAGMA integrity_check</c>.</param>
+public sealed record IntegrityReport(bool Healthy, string Detail);
+
 /// <summary>Numero di migrazioni disponibili, una per versione dello schema.</summary>
 public static class Migrations
 {
-    public const int Count = 3;
+    public static int Count { get; } = 3;
 }
 

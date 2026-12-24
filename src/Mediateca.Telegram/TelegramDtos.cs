@@ -35,21 +35,31 @@ public sealed record BotCallbackQuery
 
 public interface IBotCatalog
 {
-    Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit) => SearchAsync(query, limit, CancellationToken.None);
 }
 
 public interface IBotStatistics
 {
-    Task<BotStats> ReadAsync(CancellationToken cancellationToken = default);
+    Task<BotStats> ReadAsync(CancellationToken cancellationToken);
+
+    Task<BotStats> ReadAsync() => ReadAsync(CancellationToken.None);
 }
 
 public interface IBotUserDirectory
 {
-    Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken = default);
+    Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken);
 
-    Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken = default);
+    Task<BotUser> TouchAsync(long userId, string? username) => TouchAsync(userId, username, CancellationToken.None);
 
-    Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken = default);
+    Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken);
+
+    Task<bool> SetRoleAsync(long userId, BotUserRole role) => SetRoleAsync(userId, role, CancellationToken.None);
+
+    Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<BotUser>> ListAsync(int limit) => ListAsync(limit, CancellationToken.None);
 }
 
 public static class TelegramDtos

@@ -49,7 +49,11 @@ public sealed class AddressBookStore
         return count;
     }
 
-    public IReadOnlyList<AddressBookEntry> Search(string text, AddressBookKind? kind = null, int limit = 100)
+    public IReadOnlyList<AddressBookEntry> Search(string text) => Search(text, null, 100);
+
+    public IReadOnlyList<AddressBookEntry> Search(string text, AddressBookKind? kind) => Search(text, kind, 100);
+
+    public IReadOnlyList<AddressBookEntry> Search(string text, AddressBookKind? kind, int limit)
     {
         using var connection = _database.Open();
         using var command = connection.CreateCommand();

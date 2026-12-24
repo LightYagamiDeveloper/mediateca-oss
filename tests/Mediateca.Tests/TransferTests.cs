@@ -10,21 +10,23 @@ public sealed class TransferTests
 {
     private sealed class AlwaysEnabledLogger<T> : ILogger<T>
     {
-        public IDisposable BeginScope<TState>(TState state) where TState : notnull => Scope.Instance;
+        public string? LastMessage { get; private set; }
 
-        public bool IsEnabled(LogLevel logLevel) => true;
+        public IDisposable BeginScope<TState>(TState state) where TState : notnull => new Scope(state);
 
-        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        public bool IsEnabled(LogLevel logLevel) => logLevel != LogLevel.None;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter) =>
+            LastMessage = eventId.Id == 0 ? formatter(state, exception) : $"[{eventId.Id}] {formatter(state, exception)}";
+    }
+
+    private sealed class Scope(object state) : IDisposable
+    {
+        public object State { get; } = state;
+
+        public void Dispose()
         {
-        }
-
-        private sealed class Scope : IDisposable
-        {
-            internal static readonly Scope Instance = new();
-
-            public void Dispose()
-            {
-            }
+            // Lo scope è solo informativo: non possiede risorse da rilasciare.
         }
     }
 

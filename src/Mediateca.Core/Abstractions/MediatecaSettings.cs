@@ -6,16 +6,16 @@ namespace Mediateca.Core.Abstractions;
 public sealed record MediatecaSettings
 {
     /// <summary>Porta minima accettabile per l'ascolto del server.</summary>
-    public const int MinPort = 1;
+    public static int MinPort { get; } = 1;
 
     /// <summary>Porta massima accettabile per l'ascolto del server.</summary>
-    public const int MaxPort = 65535;
+    public static int MaxPort { get; } = 65535;
 
     /// <summary>Scala minima accettabile dell'interfaccia.</summary>
-    public const double MinUiScale = 0.5;
+    public static double MinUiScale { get; } = 0.5;
 
     /// <summary>Scala massima accettabile dell'interfaccia.</summary>
-    public const double MaxUiScale = 3.0;
+    public static double MaxUiScale { get; } = 3.0;
 
     /// <summary>Lingua dell'interfaccia, codice ISO a due lettere.</summary>
     public string Language { get; init; } = "it";
@@ -107,12 +107,12 @@ public sealed record MediatecaSettings
 
     private void ValidatePorts(List<string> problems)
     {
-        if (ServerBindPort is < MinPort or > MaxPort)
+        if (ServerBindPort < MinPort || ServerBindPort > MaxPort)
         {
             problems.Add($"ServerBindPort deve essere tra {MinPort} e {MaxPort} (valore: {ServerBindPort}).");
         }
 
-        if (ServerPublicPort is int publicPort && publicPort is < MinPort or > MaxPort)
+        if (ServerPublicPort is int publicPort && (publicPort < MinPort || publicPort > MaxPort))
         {
             problems.Add($"ServerPublicPort deve essere tra {MinPort} e {MaxPort} (valore: {publicPort}).");
         }
@@ -151,7 +151,7 @@ public sealed record MediatecaSettings
 
     private void ValidateInterface(List<string> problems)
     {
-        if (double.IsNaN(UiScale) || double.IsInfinity(UiScale) || UiScale is < MinUiScale or > MaxUiScale)
+        if (double.IsNaN(UiScale) || double.IsInfinity(UiScale) || UiScale < MinUiScale || UiScale > MaxUiScale)
         {
             problems.Add($"UiScale deve essere tra {MinUiScale} e {MaxUiScale} (valore: {UiScale}).");
         }

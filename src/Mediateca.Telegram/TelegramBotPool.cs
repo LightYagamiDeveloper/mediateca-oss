@@ -10,7 +10,12 @@ public sealed class TelegramBotPool
     private readonly Lock _gate = new();
     private int _next;
 
-    public TelegramBotPool(IEnumerable<TelegramBotClient> clients, TimeProvider? timeProvider = null)
+    public TelegramBotPool(IEnumerable<TelegramBotClient> clients)
+        : this(clients, null)
+    {
+    }
+
+    public TelegramBotPool(IEnumerable<TelegramBotClient> clients, TimeProvider? timeProvider)
     {
         ArgumentNullException.ThrowIfNull(clients);
         _clients = [.. clients.Where(static client => client.IsConfigured)];
@@ -37,7 +42,10 @@ public sealed class TelegramBotPool
         }
     }
 
-    public async Task<T> ExecuteAsync<T>(Func<TelegramBotClient, CancellationToken, Task<T>> action, CancellationToken cancellationToken = default)
+    public Task<T> ExecuteAsync<T>(Func<TelegramBotClient, CancellationToken, Task<T>> action) =>
+        ExecuteAsync(action, CancellationToken.None);
+
+    public async Task<T> ExecuteAsync<T>(Func<TelegramBotClient, CancellationToken, Task<T>> action, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(action);
 

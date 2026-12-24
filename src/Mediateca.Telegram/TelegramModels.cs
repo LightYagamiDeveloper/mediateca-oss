@@ -13,16 +13,16 @@ namespace Mediateca.Telegram;
 public sealed record TelegramOptions
 {
     /// <summary>Variabile d'ambiente da cui leggere il token quando non è passato.</summary>
-    public const string BotTokenVariable = "MEDIATECA_TELEGRAM_BOT_TOKEN";
+    public static string BotTokenVariable { get; } = "MEDIATECA_TELEGRAM_BOT_TOKEN";
 
     /// <summary>Host predefinito della Bot API.</summary>
-    public const string ApiHost = "api.telegram.org";
+    public static string ApiHost { get; } = "api.telegram.org";
 
     /// <summary>Indirizzo predefinito della Bot API, composto senza URI assoluti hardcoded.</summary>
     public static Uri DefaultBaseUrl { get; } = new UriBuilder(Uri.UriSchemeHttps, ApiHost).Uri;
 
     /// <summary>Timeout predefinito di una chiamata, in secondi.</summary>
-    public const int DefaultTimeoutSeconds = 30;
+    public static int DefaultTimeoutSeconds { get; } = 30;
 
     /// <summary>Formato del token: identificativo numerico, due punti, segreto.</summary>
     private static readonly Regex TokenPattern = new(@"^\d{6,}:[A-Za-z0-9_-]{30,}\z", RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1));

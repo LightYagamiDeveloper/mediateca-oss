@@ -138,7 +138,9 @@ public partial class MainWindowViewModel : ObservableObject
         }
     }
 
-    public async Task LoadAsync(CancellationToken cancellationToken = default)
+    public Task LoadAsync() => LoadAsync(CancellationToken.None);
+
+    public async Task LoadAsync(CancellationToken cancellationToken)
     {
         if (Catalog.Rows.Count == 0)
         {

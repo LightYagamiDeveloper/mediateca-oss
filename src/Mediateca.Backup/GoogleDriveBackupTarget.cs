@@ -7,10 +7,10 @@ namespace Mediateca.Backup;
 
 public sealed record GoogleDriveOptions
 {
-    public const string ClientIdVariable = "MEDIATECA_GDRIVE_CLIENT_ID";
-    public const string ClientCredentialVariableName = "MEDIATECA_GDRIVE_CLIENT_SECRET";
-    public const string RefreshTokenVariable = "MEDIATECA_GDRIVE_REFRESH_TOKEN";
-    public const string FolderIdVariable = "MEDIATECA_GDRIVE_FOLDER_ID";
+    public static string ClientIdVariable { get; } = "MEDIATECA_GDRIVE_CLIENT_ID";
+    public static string ClientCredentialVariableName { get; } = "MEDIATECA_GDRIVE_CLIENT_SECRET";
+    public static string RefreshTokenVariable { get; } = "MEDIATECA_GDRIVE_REFRESH_TOKEN";
+    public static string FolderIdVariable { get; } = "MEDIATECA_GDRIVE_FOLDER_ID";
 
     public string ClientId { get; init; } = string.Empty;
 
@@ -52,7 +52,12 @@ public sealed class GoogleDriveBackupTarget : IBackupTarget
     private readonly GoogleDriveOptions _options;
     private readonly LocalBackupTarget _local;
 
-    public GoogleDriveBackupTarget(HttpClient httpClient, GoogleDriveOptions options, LocalBackupTarget? local = null)
+    public GoogleDriveBackupTarget(HttpClient httpClient, GoogleDriveOptions options)
+        : this(httpClient, options, null)
+    {
+    }
+
+    public GoogleDriveBackupTarget(HttpClient httpClient, GoogleDriveOptions options, LocalBackupTarget? local)
     {
         _http = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _options = options ?? throw new ArgumentNullException(nameof(options));
@@ -61,7 +66,10 @@ public sealed class GoogleDriveBackupTarget : IBackupTarget
 
     public string Name => "google-drive";
 
-    public async Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken = default)
+    public Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory) =>
+        CreateAsync(sourceDirectory, destinationDirectory, CancellationToken.None);
+
+    public async Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken)
     {
         if (!_options.IsConfigured)
         {

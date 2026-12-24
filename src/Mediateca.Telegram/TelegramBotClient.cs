@@ -22,11 +22,18 @@ public sealed class TelegramBotClient
     private readonly TelegramOptions _options;
     private readonly string _token;
 
+    /// <summary>Crea il client sull'<see cref="HttpClient"/> iniettato con le opzioni predefinite.</summary>
+    /// <param name="httpClient">Client HTTP condiviso dal chiamante.</param>
+    public TelegramBotClient(HttpClient httpClient)
+        : this(httpClient, null)
+    {
+    }
+
     /// <summary>Crea il client sull'<see cref="HttpClient"/> iniettato.</summary>
     /// <param name="httpClient">Client HTTP condiviso dal chiamante.</param>
     /// <param name="options">Opzioni di accesso; con <c>null</c> valgono i valori predefiniti.</param>
     /// <exception cref="ArgumentException">Se il token è presente ma non rispetta il formato di Telegram.</exception>
-    public TelegramBotClient(HttpClient httpClient, TelegramOptions? options = null)
+    public TelegramBotClient(HttpClient httpClient, TelegramOptions? options)
     {
         _http = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _options = options ?? new TelegramOptions();
@@ -46,9 +53,12 @@ public sealed class TelegramBotClient
     /// <summary>Opzioni con cui il client è stato costruito.</summary>
     public TelegramOptions Options => _options;
 
+    /// <summary>Legge l'identità del bot (<c>getMe</c>) senza annullamento esplicito.</summary>
+    public Task<BotIdentity?> GetMeAsync() => GetMeAsync(CancellationToken.None);
+
     /// <summary>Legge l'identità del bot (<c>getMe</c>).</summary>
     /// <returns>L'identità, oppure <c>null</c> se il client non è configurato o la risposta è vuota.</returns>
-    public async Task<BotIdentity?> GetMeAsync(CancellationToken cancellationToken = default)
+    public async Task<BotIdentity?> GetMeAsync(CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -65,11 +75,15 @@ public sealed class TelegramBotClient
     /// <param name="chatId">Identificativo della chat di destinazione.</param>
     /// <param name="text">Testo da inviare.</param>
     /// <returns>True se Telegram ha accettato il messaggio.</returns>
-    public async Task<bool> SendMessageAsync(long chatId, string text, CancellationToken cancellationToken = default) =>
+    public async Task<bool> SendMessageAsync(long chatId, string text, CancellationToken cancellationToken) =>
         await SendMessageAsync(chatId, text, null, cancellationToken);
 
+    /// <summary>Invia un messaggio di testo con una tastiera inline facoltativa.</summary>
+    public Task<bool> SendMessageAsync(long chatId, string text, IReadOnlyList<InlineKeyboardButton>? buttons) =>
+        SendMessageAsync(chatId, text, buttons, CancellationToken.None);
+
     /// <summary>Invia un messaggio di testo con una tastiera inline facoltativa (<c>sendMessage</c>).</summary>
-    public async Task<bool> SendMessageAsync(long chatId, string text, IReadOnlyList<InlineKeyboardButton>? buttons, CancellationToken cancellationToken = default)
+    public async Task<bool> SendMessageAsync(long chatId, string text, IReadOnlyList<InlineKeyboardButton>? buttons, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -93,8 +107,12 @@ public sealed class TelegramBotClient
         return sent is not null;
     }
 
+    /// <summary>Conferma una pressione su un bottone inline senza annullamento esplicito.</summary>
+    public Task<bool> AnswerCallbackQueryAsync(string callbackQueryId, string? text) =>
+        AnswerCallbackQueryAsync(callbackQueryId, text, CancellationToken.None);
+
     /// <summary>Conferma una pressione su un bottone inline (<c>answerCallbackQuery</c>).</summary>
-    public async Task<bool> AnswerCallbackQueryAsync(string callbackQueryId, string? text, CancellationToken cancellationToken = default)
+    public async Task<bool> AnswerCallbackQueryAsync(string callbackQueryId, string? text, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -106,8 +124,12 @@ public sealed class TelegramBotClient
         return await CallAsync<bool>("answerCallbackQuery", query: null, jsonBody: body, cancellationToken);
     }
 
+    /// <summary>Crea un link di pagamento in Telegram Stars senza annullamento esplicito.</summary>
+    public Task<string?> CreateInvoiceLinkAsync(string title, string description, string payload, int stars) =>
+        CreateInvoiceLinkAsync(title, description, payload, stars, CancellationToken.None);
+
     /// <summary>Crea un link di pagamento in Telegram Stars (<c>createInvoiceLink</c>).</summary>
-    public async Task<string?> CreateInvoiceLinkAsync(string title, string description, string payload, int stars, CancellationToken cancellationToken = default)
+    public async Task<string?> CreateInvoiceLinkAsync(string title, string description, string payload, int stars, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -129,8 +151,12 @@ public sealed class TelegramBotClient
         return await CallAsync<string>("createInvoiceLink", query: null, jsonBody: body, cancellationToken);
     }
 
+    /// <summary>Risponde a una query di MiniApp senza annullamento esplicito.</summary>
+    public Task<bool> AnswerWebAppQueryAsync(string webAppQueryId, string title, string description, Uri url) =>
+        AnswerWebAppQueryAsync(webAppQueryId, title, description, url, CancellationToken.None);
+
     /// <summary>Risponde a una query di MiniApp con un articolo cliccabile (<c>answerWebAppQuery</c>).</summary>
-    public async Task<bool> AnswerWebAppQueryAsync(string webAppQueryId, string title, string description, Uri url, CancellationToken cancellationToken = default)
+    public async Task<bool> AnswerWebAppQueryAsync(string webAppQueryId, string title, string description, Uri url, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -155,11 +181,23 @@ public sealed class TelegramBotClient
         return await CallAsync<bool>("answerWebAppQuery", query: null, jsonBody: body, cancellationToken);
     }
 
+    /// <summary>Legge gli aggiornamenti in attesa con i valori predefiniti.</summary>
+    public Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync() => GetUpdatesAsync(0, 100, CancellationToken.None);
+
+    /// <summary>Legge gli aggiornamenti in attesa senza annullamento esplicito.</summary>
+    public Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync(int offset, int limit) => GetUpdatesAsync(offset, limit, CancellationToken.None);
+
+    /// <summary>Legge gli aggiornamenti in attesa a partire da un offset, con annullamento esplicito.</summary>
+    public Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync(int offset, CancellationToken cancellationToken) => GetUpdatesAsync(offset, 100, cancellationToken);
+
+    /// <summary>Legge gli aggiornamenti in attesa con i valori predefiniti di offset e limite.</summary>
+    public Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync(CancellationToken cancellationToken) => GetUpdatesAsync(0, 100, cancellationToken);
+
     /// <summary>Legge gli aggiornamenti in attesa (<c>getUpdates</c>).</summary>
     /// <param name="offset">Primo <c>update_id</c> da restituire; i precedenti vengono confermati.</param>
     /// <param name="limit">Numero massimo di aggiornamenti, da 1 a 100.</param>
     /// <returns>Gli aggiornamenti, o lista vuota se il client non è configurato.</returns>
-    public async Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync(int offset = 0, int limit = 100, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync(int offset, int limit, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {
@@ -187,8 +225,12 @@ public sealed class TelegramBotClient
         return result;
     }
 
+    /// <summary>Imposta il bottone del menu della chat senza annullamento esplicito.</summary>
+    public Task<bool> SetChatMenuButtonAsync(string text, Uri webAppUrl) =>
+        SetChatMenuButtonAsync(text, webAppUrl, CancellationToken.None);
+
     /// <summary>Imposta il bottone del menu della chat, tipicamente verso la MiniApp (<c>setChatMenuButton</c>).</summary>
-    public async Task<bool> SetChatMenuButtonAsync(string text, Uri webAppUrl, CancellationToken cancellationToken = default)
+    public async Task<bool> SetChatMenuButtonAsync(string text, Uri webAppUrl, CancellationToken cancellationToken)
     {
         if (!IsConfigured)
         {

@@ -18,7 +18,10 @@ public static class PasswordHasher
     private const int HashBytes = 32;
 
     /// <summary>Calcola l'hash di una password con un salt nuovo.</summary>
-    public static string Hash(string password, int iterations = DefaultIterations)
+    public static string Hash(string password) => Hash(password, DefaultIterations);
+
+    /// <summary>Calcola l'hash di una password con un numero esplicito di iterazioni.</summary>
+    public static string Hash(string password, int iterations)
     {
         ArgumentException.ThrowIfNullOrEmpty(password);
         var salt = RandomNumberGenerator.GetBytes(SaltBytes);

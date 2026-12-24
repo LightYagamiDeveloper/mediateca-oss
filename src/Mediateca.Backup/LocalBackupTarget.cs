@@ -16,10 +16,10 @@ namespace Mediateca.Backup;
 public sealed class LocalBackupTarget : IBackupTarget
 {
     /// <summary>Nome della sottocartella dei backup esclusa dalla copia.</summary>
-    public const string BackupsFolderName = "backups";
+    public static string BackupsFolderName { get; } = "backups";
 
     /// <summary>Prefisso predefinito dei nomi archivio.</summary>
-    public const string DefaultArchivePrefix = "mediateca-backup";
+    public static string DefaultArchivePrefix { get; } = "mediateca-backup";
 
     /// <summary>Crea la destinazione con la retention predefinita.</summary>
     public LocalBackupTarget()
@@ -40,8 +40,12 @@ public sealed class LocalBackupTarget : IBackupTarget
     public string ArchivePrefix { get; init; } = DefaultArchivePrefix;
 
     /// <inheritdoc />
+    public Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory) =>
+        CreateAsync(sourceDirectory, destinationDirectory, CancellationToken.None);
+
+    /// <inheritdoc />
     /// <exception cref="DirectoryNotFoundException">Se la cartella sorgente non esiste.</exception>
-    public Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken = default)
+    public Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sourceDirectory);
         ArgumentException.ThrowIfNullOrWhiteSpace(destinationDirectory);

@@ -23,13 +23,25 @@ public interface IMediaScraper
     /// <param name="query">Testo cercato.</param>
     /// <param name="year">Anno di riferimento, quando noto.</param>
     /// <param name="cancellationToken">Annullamento della chiamata.</param>
-    Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year = null, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year, CancellationToken cancellationToken);
+
+    /// <summary>Cerca titoli del tipo indicato senza anno né annullamento espliciti.</summary>
+    /// <param name="kind">Tipo di contenuto, per esempio <see cref="MediaKind.Movie"/>.</param>
+    /// <param name="query">Testo cercato.</param>
+    Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query) =>
+        SearchAsync(kind, query, null, CancellationToken.None);
 
     /// <summary>Legge la scheda completa di un titolo, o <c>null</c> se il provider non lo conosce.</summary>
     /// <param name="kind">Tipo di contenuto.</param>
     /// <param name="id">Identificativo del titolo presso il provider.</param>
     /// <param name="cancellationToken">Annullamento della chiamata.</param>
-    Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken = default);
+    Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken);
+
+    /// <summary>Legge la scheda completa di un titolo senza annullamento esplicito.</summary>
+    /// <param name="kind">Tipo di contenuto.</param>
+    /// <param name="id">Identificativo del titolo presso il provider.</param>
+    Task<MediaDetails?> DetailsAsync(MediaKind kind, string id) =>
+        DetailsAsync(kind, id, CancellationToken.None);
 }
 
 /// <summary>

@@ -96,27 +96,36 @@ public sealed record MediaDetails
 public static class TmdbImages
 {
     /// <summary>Host del servizio immagini.</summary>
-    public const string ImageHost = "image.tmdb.org";
+    public static string ImageHost { get; } = "image.tmdb.org";
 
     /// <summary>Radice del servizio immagini, composta senza URI assoluti hardcoded.</summary>
     public static Uri BaseUrl { get; } = new UriBuilder(Uri.UriSchemeHttps, ImageHost, -1, "/t/p").Uri;
 
     /// <summary>Larghezza predefinita delle locandine.</summary>
-    public const string PosterSize = "w500";
+    public static string PosterSize { get; } = "w500";
 
     /// <summary>Larghezza predefinita degli sfondi.</summary>
-    public const string BackdropSize = "w780";
+    public static string BackdropSize { get; } = "w780";
 
     /// <summary>URL completo di una locandina, o <c>null</c> se il percorso è assente.</summary>
-    public static Uri? Poster(string? path, string size = PosterSize) => Build(path, size);
+    public static Uri? Poster(string? path) => Build(path, PosterSize);
+
+    /// <summary>URL completo di una locandina con larghezza esplicita.</summary>
+    public static Uri? Poster(string? path, string size) => Build(path, size);
 
     /// <summary>URL completo di uno sfondo, o <c>null</c> se il percorso è assente.</summary>
-    public static Uri? Backdrop(string? path, string size = BackdropSize) => Build(path, size);
+    public static Uri? Backdrop(string? path) => Build(path, BackdropSize);
+
+    /// <summary>URL completo di uno sfondo con larghezza esplicita.</summary>
+    public static Uri? Backdrop(string? path, string size) => Build(path, size);
+
+    /// <summary>Compone l'URL con la larghezza predefinita delle locandine.</summary>
+    public static Uri? Build(string? path) => Build(path, PosterSize);
 
     /// <summary>Compone l'URL a partire dal percorso relativo restituito dal provider.</summary>
     /// <param name="path">Percorso relativo del provider, con o senza barra iniziale.</param>
     /// <param name="size">Variante di larghezza richiesta dal servizio immagini.</param>
-    public static Uri? Build(string? path, string size = PosterSize)
+    public static Uri? Build(string? path, string size)
     {
         if (string.IsNullOrWhiteSpace(path) || string.IsNullOrWhiteSpace(size))
         {

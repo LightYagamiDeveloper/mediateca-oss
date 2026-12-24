@@ -22,7 +22,7 @@ public sealed class TransferQueueService
         _logger = logger;
     }
 
-    public async Task<int> ProcessPendingAsync(CancellationToken cancellationToken = default)
+    public async Task<int> ProcessPendingAsync(CancellationToken cancellationToken)
     {
         var processed = 0;
         foreach (var job in _store.List("queued"))

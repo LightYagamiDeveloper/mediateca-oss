@@ -2,7 +2,7 @@ namespace Mediateca.Ui.Services;
 
 public sealed class UiOptions
 {
-    public const string SectionName = "Ui";
+    public static string SectionName { get; } = "Ui";
 
     public string Theme { get; set; } = "Dark";
 

@@ -13,7 +13,12 @@ public partial class CatalogViewModel : ObservableObject
     private CancellationTokenSource? _searchCts;
     private IReadOnlyList<CatalogRow> _all = [];
 
-    public CatalogViewModel(ICatalogSource source, ILogger<CatalogViewModel> logger, int searchDebounceMs = 150)
+    public CatalogViewModel(ICatalogSource source, ILogger<CatalogViewModel> logger)
+        : this(source, logger, 150)
+    {
+    }
+
+    public CatalogViewModel(ICatalogSource source, ILogger<CatalogViewModel> logger, int searchDebounceMs)
     {
         _source = source;
         Logger = logger;
@@ -80,9 +85,11 @@ public partial class CatalogViewModel : ObservableObject
 
     public string ChannelsText => $"{_all.Select(row => row.Channel).Distinct().Count()} canali";
 
-    partial void OnSearchChanged(string value) => ScheduleSearch();
+    partial void OnSearchChanged(string value) => ScheduleSearch(value);
 
-    public async Task LoadAsync(CancellationToken cancellationToken = default)
+    public Task LoadAsync() => LoadAsync(CancellationToken.None);
+
+    public async Task LoadAsync(CancellationToken cancellationToken)
     {
         IsBusy = true;
         try
@@ -100,16 +107,16 @@ public partial class CatalogViewModel : ObservableObject
         }
     }
 
-    private void ScheduleSearch()
+    private void ScheduleSearch(string query)
     {
         _searchCts?.Cancel();
         _searchCts?.Dispose();
         var cts = new CancellationTokenSource();
         _searchCts = cts;
-        _ = DebounceAndSearchAsync(cts.Token);
+        _ = DebounceAndSearchAsync(query.Trim(), cts.Token);
     }
 
-    private async Task DebounceAndSearchAsync(CancellationToken token)
+    private async Task DebounceAndSearchAsync(string query, CancellationToken token)
     {
         await Task.Delay(_searchDebounceMs, token).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
         if (token.IsCancellationRequested)
@@ -120,7 +127,7 @@ public partial class CatalogViewModel : ObservableObject
         IsSearching = true;
         try
         {
-            var results = await _source.SearchAsync(Search.Trim(), 2_000, token).ConfigureAwait(true);
+            var results = await _source.SearchAsync(query, 2_000, token).ConfigureAwait(true);
             SetRows(results);
         }
         catch (OperationCanceledException exception) when (token.IsCancellationRequested)

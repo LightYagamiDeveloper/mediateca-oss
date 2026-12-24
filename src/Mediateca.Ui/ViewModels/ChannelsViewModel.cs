@@ -25,8 +25,11 @@ public partial class ChannelsViewModel : ObservableObject
 
     public string CountText => $"{Rows.Count:N0} canali";
 
-    public Task LoadAsync(CancellationToken cancellationToken = default)
+    public Task LoadAsync() => LoadAsync(CancellationToken.None);
+
+    public Task LoadAsync(CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
         IsBusy = true;
         try
         {

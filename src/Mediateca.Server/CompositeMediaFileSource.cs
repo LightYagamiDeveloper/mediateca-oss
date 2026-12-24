@@ -4,7 +4,7 @@ public sealed class CompositeMediaFileSource(params IMediaFileSource[] sources) 
 {
     private readonly IReadOnlyList<IMediaFileSource> _sources = sources.ToList();
 
-    public async Task<MediaStream?> OpenReadAsync(Core.Domain.MediaItem item, CancellationToken cancellationToken = default)
+    public async Task<MediaStream?> OpenReadAsync(Core.Domain.MediaItem item, CancellationToken cancellationToken)
     {
         foreach (var source in _sources)
         {

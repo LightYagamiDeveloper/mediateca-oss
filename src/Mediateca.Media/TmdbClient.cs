@@ -17,16 +17,16 @@ namespace Mediateca.Media;
 public sealed record TmdbOptions
 {
     /// <summary>Variabile d'ambiente da cui leggere la chiave quando non è passata.</summary>
-    public const string CredentialVariableName = "MEDIATECA_TMDB_API_KEY";
+    public static string CredentialVariableName { get; } = "MEDIATECA_TMDB_API_KEY";
 
     /// <summary>Host predefinito delle API v3.</summary>
-    public const string ApiHost = "api.themoviedb.org";
+    public static string ApiHost { get; } = "api.themoviedb.org";
 
     /// <summary>Indirizzo predefinito delle API v3, composto senza URI assoluti hardcoded.</summary>
     public static Uri DefaultBaseUrl { get; } = new UriBuilder(Uri.UriSchemeHttps, ApiHost, -1, "/3").Uri;
 
     /// <summary>Lingua predefinita delle risposte.</summary>
-    public const string DefaultLanguage = "it-IT";
+    public static string DefaultLanguage { get; } = "it-IT";
 
     /// <summary>Chiave API, presa dalla variabile <see cref="CredentialVariableName"/> se non specificata.</summary>
     public string ApiKey { get; init; } = Environment.GetEnvironmentVariable(CredentialVariableName)?.Trim() ?? string.Empty;
@@ -57,10 +57,17 @@ public sealed class TmdbClient : IMediaScraper, IDisposable
     private readonly TmdbOptions _options;
     private readonly bool _ownsHttp;
 
+    /// <summary>Crea il client sull'<see cref="HttpClient"/> iniettato, con le opzioni predefinite.</summary>
+    /// <param name="httpClient">Client HTTP condiviso dal chiamante.</param>
+    public TmdbClient(HttpClient httpClient)
+        : this(httpClient, null)
+    {
+    }
+
     /// <summary>Crea il client sull'<see cref="HttpClient"/> iniettato.</summary>
     /// <param name="httpClient">Client HTTP condiviso dal chiamante.</param>
     /// <param name="options">Opzioni di accesso; con <c>null</c> valgono i valori predefiniti.</param>
-    public TmdbClient(HttpClient httpClient, TmdbOptions? options = null)
+    public TmdbClient(HttpClient httpClient, TmdbOptions? options)
         : this(httpClient, options ?? new TmdbOptions(), ownsHttp: false)
     {
     }
@@ -73,7 +80,10 @@ public sealed class TmdbClient : IMediaScraper, IDisposable
     }
 
     /// <summary>Crea un client con un proprio <see cref="HttpClient"/>, da smaltire con <see cref="Dispose"/>.</summary>
-    public static TmdbClient CreateDefault(TmdbOptions? options = null) =>
+    public static TmdbClient CreateDefault() => CreateDefault(null);
+
+    /// <summary>Crea un client con un proprio <see cref="HttpClient"/>, da smaltire con <see cref="Dispose"/>.</summary>
+    public static TmdbClient CreateDefault(TmdbOptions? options) =>
         new(new HttpClient { Timeout = TimeSpan.FromSeconds(30) }, options ?? new TmdbOptions(), ownsHttp: true);
 
     /// <inheritdoc />
@@ -82,16 +92,32 @@ public sealed class TmdbClient : IMediaScraper, IDisposable
     /// <summary>True quando è disponibile una chiave API.</summary>
     public bool IsConfigured => _options.IsConfigured;
 
-    /// <summary>Cerca film per titolo e, quando indicato, per anno.</summary>
-    public Task<IReadOnlyList<MediaCandidate>> SearchMovieAsync(string query, int? year = null, CancellationToken cancellationToken = default) =>
+    /// <summary>Cerca film per titolo.</summary>
+    public Task<IReadOnlyList<MediaCandidate>> SearchMovieAsync(string query) =>
+        SearchAsync(MediaKind.Movie, query, null, CancellationToken.None);
+
+    /// <summary>Cerca film per titolo e anno.</summary>
+    public Task<IReadOnlyList<MediaCandidate>> SearchMovieAsync(string query, int? year) =>
+        SearchAsync(MediaKind.Movie, query, year, CancellationToken.None);
+
+    /// <summary>Cerca film per titolo e anno, con annullamento esplicito.</summary>
+    public Task<IReadOnlyList<MediaCandidate>> SearchMovieAsync(string query, int? year, CancellationToken cancellationToken) =>
         SearchAsync(MediaKind.Movie, query, year, cancellationToken);
 
-    /// <summary>Cerca serie TV per titolo e, quando indicato, per anno della prima messa in onda.</summary>
-    public Task<IReadOnlyList<MediaCandidate>> SearchSeriesAsync(string query, int? year = null, CancellationToken cancellationToken = default) =>
+    /// <summary>Cerca serie TV per titolo.</summary>
+    public Task<IReadOnlyList<MediaCandidate>> SearchSeriesAsync(string query) =>
+        SearchAsync(MediaKind.Series, query, null, CancellationToken.None);
+
+    /// <summary>Cerca serie TV per titolo e anno della prima messa in onda.</summary>
+    public Task<IReadOnlyList<MediaCandidate>> SearchSeriesAsync(string query, int? year) =>
+        SearchAsync(MediaKind.Series, query, year, CancellationToken.None);
+
+    /// <summary>Cerca serie TV per titolo e anno, con annullamento esplicito.</summary>
+    public Task<IReadOnlyList<MediaCandidate>> SearchSeriesAsync(string query, int? year, CancellationToken cancellationToken) =>
         SearchAsync(MediaKind.Series, query, year, cancellationToken);
 
     /// <inheritdoc />
-    public async Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year = null, CancellationToken cancellationToken = default)
+    public async Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
         if (!IsConfigured)
@@ -142,7 +168,7 @@ public sealed class TmdbClient : IMediaScraper, IDisposable
     }
 
     /// <inheritdoc />
-    public async Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken = default)
+    public async Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         if (!IsConfigured)

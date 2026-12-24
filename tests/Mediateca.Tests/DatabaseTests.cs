@@ -94,8 +94,9 @@ public sealed class DatabaseTests
             var database = NewDatabase(directory);
             database.Migrate();
 
-            Assert.True(database.CheckIntegrity(out var detail));
-            Assert.Equal("ok", detail);
+            var integrity = database.CheckIntegrity();
+            Assert.True(integrity.Healthy);
+            Assert.Equal("ok", integrity.Detail);
         }
         finally
         {

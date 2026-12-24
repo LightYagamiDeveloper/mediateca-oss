@@ -44,5 +44,11 @@ public interface IBackupTarget
     /// <param name="sourceDirectory">Cartella da salvare, letta ricorsivamente.</param>
     /// <param name="destinationDirectory">Cartella in cui scrivere l'archivio; viene creata se assente.</param>
     /// <param name="cancellationToken">Annullamento dell'operazione.</param>
-    Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken = default);
+    Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken);
+
+    /// <summary>Crea un backup senza annullamento esplicito.</summary>
+    /// <param name="sourceDirectory">Cartella da salvare, letta ricorsivamente.</param>
+    /// <param name="destinationDirectory">Cartella in cui scrivere l'archivio; viene creata se assente.</param>
+    Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory) =>
+        CreateAsync(sourceDirectory, destinationDirectory, CancellationToken.None);
 }

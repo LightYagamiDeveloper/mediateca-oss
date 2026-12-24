@@ -11,7 +11,9 @@ public sealed class TelegraphClient(HttpClient httpClient)
     private static readonly Uri CreatePageEndpoint =
         new UriBuilder(Uri.UriSchemeHttps, ApiHost, -1, "/createPage").Uri;
 
-    public async Task<string?> CreatePageAsync(string title, string content, CancellationToken cancellationToken = default)
+    public Task<string?> CreatePageAsync(string title, string content) => CreatePageAsync(title, content, CancellationToken.None);
+
+    public async Task<string?> CreatePageAsync(string title, string content, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
         ArgumentException.ThrowIfNullOrWhiteSpace(content);

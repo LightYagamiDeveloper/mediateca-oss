@@ -142,26 +142,43 @@ public sealed class BotUserTests
 
     private sealed class StoreDirectory(BotUserStore store) : IBotUserDirectory
     {
-        public Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken = default) =>
-            Task.FromResult(store.Touch(userId, username));
+        public Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(store.Touch(userId, username));
+        }
 
-        public Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken = default) =>
-            Task.FromResult(store.SetRole(userId, role));
+        public Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(store.SetRole(userId, role));
+        }
 
-        public Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken = default) =>
-            Task.FromResult(store.List(limit));
+        public Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(store.List(limit));
+        }
     }
 
     private sealed class EmptyCatalog : IBotCatalog
     {
-        public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<CatalogHit>>([]);
+        public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(query);
+            ArgumentOutOfRangeException.ThrowIfNegativeOrZero(limit);
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult<IReadOnlyList<CatalogHit>>([]);
+        }
     }
 
     private sealed class EmptyStatistics : IBotStatistics
     {
-        public Task<BotStats> ReadAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult(new BotStats(0, 0, 0));
+        public Task<BotStats> ReadAsync(CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return Task.FromResult(new BotStats(0, 0, 0));
+        }
     }
 
     private sealed class RecordingHandler : HttpMessageHandler
