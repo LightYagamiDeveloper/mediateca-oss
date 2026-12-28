@@ -1,0 +1,1905 @@
+{
+  "issues": [
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Ui/Services/LogBuffer.cs",
+      "lineNumber": 13,
+      "lineText": "    public const int DefaultCapacity = 500;",
+      "resultDataId": 131579570352,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Server/MediatecaServer.cs",
+      "lineNumber": 127,
+      "lineText": "        IMediaFileSource? fileSource = null)",
+      "resultDataId": 131579570357,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramDtos.cs",
+      "lineNumber": 48,
+      "lineText": "    Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570340,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/SampleCatalogSource.cs",
+      "lineNumber": 25,
+      "lineText": "    public Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570345,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Backup/GoogleDriveBackupTarget.cs",
+      "lineNumber": 13,
+      "lineText": "    public const string FolderIdVariable = \"MEDIATECA_GDRIVE_FOLDER_ID\";",
+      "resultDataId": 131579570402,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S3874",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Consider refactoring this method in order to remove the need for this 'out' modifier.",
+      "filePath": "src/Mediateca.Data/MediatecaDatabase.cs",
+      "lineNumber": 108,
+      "lineText": "    public bool CheckIntegrity(out string detail)",
+      "resultDataId": 131579570563,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Media/ScraperModels.cs",
+      "lineNumber": 99,
+      "lineText": "    public const string ImageHost = \"image.tmdb.org\";",
+      "resultDataId": 131579570573,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "Agentlinter_security_no-pii-exposure",
+        "severityLevel": "High",
+        "category": "Security",
+        "subCategory": "InsecureStorage"
+      },
+      "message": "Potential PII: email address found ÔÇö \"developer@lightyagami.dev\"",
+      "filePath": "SECURITY.md",
+      "lineNumber": 22,
+      "lineText": "<developer@lightyagami.dev> ├¿ la **casella pubblica di inoltro** designata per le",
+      "resultDataId": 131579570465,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Core/Abstractions/MediatecaSettings.cs",
+      "lineNumber": 15,
+      "lineText": "    public const double MinUiScale = 0.5;",
+      "resultDataId": 131579570407,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Data/MediatecaDatabase.cs",
+      "lineNumber": 16,
+      "lineText": "    public const int SchemaVersion = 3;",
+      "resultDataId": 131579570580,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 29,
+      "lineText": "    public const string DefaultLanguage = \"it-IT\";",
+      "resultDataId": 131579570566,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 72,
+      "lineText": "    public async Task<bool> SendMessageAsync(long chatId, string text, IReadOnlyList<InlineKeyboardButton>? buttons, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570347,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 94,
+      "lineText": "    public async Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year = null, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570569,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/BotUserTests.cs",
+      "lineNumber": 163,
+      "lineText": "        public Task<BotStats> ReadAsync(CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579571985,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/MusicBrainzScraper.cs",
+      "lineNumber": 93,
+      "lineText": "    public Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570577,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/BotUserTests.cs",
+      "lineNumber": 148,
+      "lineText": "        public Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579571987,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/ICatalogSource.cs",
+      "lineNumber": 7,
+      "lineText": "    Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570360,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/TelegramTests.cs",
+      "lineNumber": 292,
+      "lineText": "        public Task<BotStats> ReadAsync(CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579575732,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Telegram/TelegramModels.cs",
+      "lineNumber": 16,
+      "lineText": "    public const string BotTokenVariable = \"MEDIATECA_TELEGRAM_BOT_TOKEN\";",
+      "resultDataId": 131579570375,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1186",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Add a nested comment explaining why this method is empty, throw a 'NotSupportedException' or complete the implementation.",
+      "filePath": "src/Mediateca.Ui/Services/LogBuffer.cs",
+      "lineNumber": 30,
+      "lineText": "    public void Dispose()",
+      "resultDataId": 131579570355,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1186",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Add a nested comment explaining why this method is empty, throw a 'NotSupportedException' or complete the implementation.",
+      "filePath": "tests/Mediateca.Tests/TransferTests.cs",
+      "lineNumber": 25,
+      "lineText": "            public void Dispose()",
+      "resultDataId": 131579575723,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'logLevel'.",
+      "filePath": "tests/Mediateca.Ui.Tests/ViewModelTests.cs",
+      "lineNumber": 17,
+      "lineText": "        public bool IsEnabled(LogLevel logLevel) => true;",
+      "resultDataId": 131579575722,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S131",
+        "severityLevel": "High",
+        "category": "ErrorProne"
+      },
+      "message": "Add a 'default' clause to this 'switch' statement.",
+      "filePath": "src/Mediateca.Telegram/BotCommandDispatcher.cs",
+      "lineNumber": 49,
+      "lineText": "        switch (command)",
+      "resultDataId": 131579570343,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Backup/LocalBackupTarget.cs",
+      "lineNumber": 22,
+      "lineText": "    public const string DefaultArchivePrefix = \"mediateca-backup\";",
+      "resultDataId": 131579570411,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/AddressBookStore.cs",
+      "lineNumber": 52,
+      "lineText": "    public IReadOnlyList<AddressBookEntry> Search(string text, AddressBookKind? kind = null, int limit = 100)",
+      "resultDataId": 131579570552,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 191,
+      "lineText": "    public async Task<bool> SetChatMenuButtonAsync(string text, Uri webAppUrl, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570369,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Server/MediatecaServer.cs",
+      "lineNumber": 63,
+      "lineText": "    public const string DavPrefix = \"/dav\";",
+      "resultDataId": 131579570342,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 20,
+      "lineText": "    public const string CredentialVariableName = \"MEDIATECA_TMDB_API_KEY\";",
+      "resultDataId": 131579570587,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 68,
+      "lineText": "    public async Task<bool> SendMessageAsync(long chatId, string text, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570381,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'query'.",
+      "filePath": "tests/Mediateca.Tests/BotUserTests.cs",
+      "lineNumber": 157,
+      "lineText": "        public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579571981,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Server/MediatecaServer.cs",
+      "lineNumber": 126,
+      "lineText": "        string? contentRoot = null,",
+      "resultDataId": 131579570354,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramDtos.cs",
+      "lineNumber": 50,
+      "lineText": "    Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570371,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/ScraperModels.cs",
+      "lineNumber": 119,
+      "lineText": "    public static Uri? Build(string? path, string size = PosterSize)",
+      "resultDataId": 131579570581,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/BotCommandDispatcher.cs",
+      "lineNumber": 14,
+      "lineText": "    public BotCommandDispatcher(TelegramBotClient client, IBotCatalog catalog, IBotStatistics statistics, IBotUserDirectory? users = null)",
+      "resultDataId": 131579570364,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1186",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Add a nested comment explaining why this method is empty, throw a 'NotSupportedException' or complete the implementation.",
+      "filePath": "tests/Mediateca.Ui.Tests/ViewModelTests.cs",
+      "lineNumber": 27,
+      "lineText": "            public void Dispose()",
+      "resultDataId": 131579575725,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/BotUserStore.cs",
+      "lineNumber": 18,
+      "lineText": "    public BotUser Touch(long userId, string? username, DateTimeOffset? now = null)",
+      "resultDataId": 131579570571,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Backup/LocalBackupTarget.cs",
+      "lineNumber": 19,
+      "lineText": "    public const string BackupsFolderName = \"backups\";",
+      "resultDataId": 131579570412,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/BotUserStore.cs",
+      "lineNumber": 12,
+      "lineText": "    public BotUserStore(MediatecaDatabase database, IEnumerable<long>? bootstrapAdmins = null)",
+      "resultDataId": 131579570579,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Data/LocalImportService.cs",
+      "lineNumber": 11,
+      "lineText": "    public const long LocalChannelId = -1;",
+      "resultDataId": 131579570584,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 133,
+      "lineText": "    public async Task<bool> AnswerWebAppQueryAsync(string webAppQueryId, string title, string description, Uri url, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570362,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Mtproto/TelegramMediaSource.cs",
+      "lineNumber": 189,
+      "lineText": "    public async Task<int> ImportAddressBookAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570562,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 97,
+      "lineText": "    public async Task<bool> AnswerCallbackQueryAsync(string callbackQueryId, string? text, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570359,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Media/ScraperModels.cs",
+      "lineNumber": 108,
+      "lineText": "    public const string BackdropSize = \"w780\";",
+      "resultDataId": 131579570567,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2743",
+        "severityLevel": "Warning",
+        "category": "ErrorProne"
+      },
+      "message": "A static field in a generic type is not shared among instances of different close constructed types.",
+      "filePath": "tests/Mediateca.Tests/TransferTests.cs",
+      "lineNumber": 23,
+      "lineText": "            internal static readonly Scope Instance = new();",
+      "resultDataId": 131579575728,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Core/Security/SecretBox.cs",
+      "lineNumber": 76,
+      "lineText": "    public string TryDecrypt(string payload, string fallback = \"\")",
+      "resultDataId": 131579570555,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'logLevel'.",
+      "filePath": "src/Mediateca.Ui/Services/LogBuffer.cs",
+      "lineNumber": 55,
+      "lineText": "        public bool IsEnabled(LogLevel logLevel) => true;",
+      "resultDataId": 131579570349,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'eventId'.",
+      "filePath": "src/Mediateca.Ui/Services/LogBuffer.cs",
+      "lineNumber": 57,
+      "lineText": "        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)",
+      "resultDataId": 131579570363,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Data/MediatecaDatabase.cs",
+      "lineNumber": 128,
+      "lineText": "    public const int Count = 3;",
+      "resultDataId": 131579570559,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/ScraperModels.cs",
+      "lineNumber": 114,
+      "lineText": "    public static Uri? Backdrop(string? path, string size = BackdropSize) => Build(path, size);",
+      "resultDataId": 131579570570,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'sent'.",
+      "filePath": "src/Mediateca.Mtproto/TelegramMediaSource.cs",
+      "lineNumber": 186,
+      "lineText": "        void Progress(long sent, long total) => cancellationToken.ThrowIfCancellationRequested();",
+      "resultDataId": 131579570561,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramDtos.cs",
+      "lineNumber": 38,
+      "lineText": "    Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570370,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotPool.cs",
+      "lineNumber": 13,
+      "lineText": "    public TelegramBotPool(IEnumerable<TelegramBotClient> clients, TimeProvider? timeProvider = null)",
+      "resultDataId": 131579570373,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2743",
+        "severityLevel": "Warning",
+        "category": "ErrorProne"
+      },
+      "message": "A static field in a generic type is not shared among instances of different close constructed types.",
+      "filePath": "tests/Mediateca.Ui.Tests/ViewModelTests.cs",
+      "lineNumber": 25,
+      "lineText": "            internal static readonly Scope Instance = new();",
+      "resultDataId": 131579575731,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'logLevel'.",
+      "filePath": "tests/Mediateca.Tests/TransferTests.cs",
+      "lineNumber": 15,
+      "lineText": "        public bool IsEnabled(LogLevel logLevel) => true;",
+      "resultDataId": 131579575720,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/BotUserStore.cs",
+      "lineNumber": 58,
+      "lineText": "    public IReadOnlyList<BotUser> List(int limit = 50)",
+      "resultDataId": 131579570572,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 110,
+      "lineText": "    public async Task<string?> CreateInvoiceLinkAsync(string title, string description, string payload, int stars, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570350,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/LogBuffer.cs",
+      "lineNumber": 18,
+      "lineText": "    public LogBuffer(int capacity = DefaultCapacity)",
+      "resultDataId": 131579570365,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/ViewModels/ChannelsViewModel.cs",
+      "lineNumber": 28,
+      "lineText": "    public Task LoadAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579571978,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Core/Abstractions/MediatecaSettings.cs",
+      "lineNumber": 9,
+      "lineText": "    public const int MinPort = 1;",
+      "resultDataId": 131579570400,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'state'.",
+      "filePath": "tests/Mediateca.Ui.Tests/ViewModelTests.cs",
+      "lineNumber": 15,
+      "lineText": "        public IDisposable BeginScope<TState>(TState state) where TState : notnull => Scope.Instance;",
+      "resultDataId": 131579575733,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Server/MediatecaServer.cs",
+      "lineNumber": 292,
+      "lineText": "        CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570374,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/BotAdapters.cs",
+      "lineNumber": 40,
+      "lineText": "    public Task<BotStats> ReadAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570351,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1186",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Add a nested comment explaining why this method is empty, throw a 'NotSupportedException' or complete the implementation.",
+      "filePath": "tests/Mediateca.Tests/TransferTests.cs",
+      "lineNumber": 17,
+      "lineText": "        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)",
+      "resultDataId": 131579575721,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/SqliteMediaStore.cs",
+      "lineNumber": 127,
+      "lineText": "    public IReadOnlyList<MediaItem> Search(string text, MediaKind? kind = null, int limit = 100)",
+      "resultDataId": 131579570556,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/BotUserTests.cs",
+      "lineNumber": 151,
+      "lineText": "        public Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579571986,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Server/TransferQueueService.cs",
+      "lineNumber": 25,
+      "lineText": "    public async Task<int> ProcessPendingAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570380,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/BotAdapters.cs",
+      "lineNumber": 57,
+      "lineText": "    public Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570368,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramDtos.cs",
+      "lineNumber": 43,
+      "lineText": "    Task<BotStats> ReadAsync(CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570348,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 86,
+      "lineText": "    public Task<IReadOnlyList<MediaCandidate>> SearchMovieAsync(string query, int? year = null, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570565,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegraphClient.cs",
+      "lineNumber": 14,
+      "lineText": "    public async Task<string?> CreatePageAsync(string title, string content, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570379,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/ViewModels/CatalogViewModel.cs",
+      "lineNumber": 16,
+      "lineText": "    public CatalogViewModel(ICatalogSource source, ILogger<CatalogViewModel> logger, int searchDebounceMs = 150)",
+      "resultDataId": 131579571979,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/TelegramBotPoolTests.cs",
+      "lineNumber": 94,
+      "lineText": "        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)",
+      "resultDataId": 131579575730,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "Agentlinter_structure_modular-files",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Only 1 file found with 100+ lines. Consider splitting into modular files for better organization.",
+      "filePath": "SECURITY.md",
+      "lineNumber": 1,
+      "lineText": "# Sicurezza",
+      "resultDataId": 131579570463,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'value'.",
+      "filePath": "src/Mediateca.Ui/ViewModels/CatalogViewModel.cs",
+      "lineNumber": 83,
+      "lineText": "    partial void OnSearchChanged(string value) => ScheduleSearch();",
+      "resultDataId": 131579571988,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Core/Abstractions/MediatecaSettings.cs",
+      "lineNumber": 18,
+      "lineText": "    public const double MaxUiScale = 3.0;",
+      "resultDataId": 131579570409,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 145,
+      "lineText": "    public async Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570554,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Data/LocalImportService.cs",
+      "lineNumber": 13,
+      "lineText": "    public const string LocalChannelTitle = \"Import locale\";",
+      "resultDataId": 131579570586,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/SqliteCatalogSource.cs",
+      "lineNumber": 12,
+      "lineText": "    public Task<IReadOnlyList<CatalogRow>> LoadAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579571980,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/TransferStore.cs",
+      "lineNumber": 57,
+      "lineText": "    public IReadOnlyList<TransferJob> List(string? state = null)",
+      "resultDataId": 131579570592,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Mtproto/TelegramMediaSource.cs",
+      "lineNumber": 46,
+      "lineText": "    public async Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570578,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Core/Infrastructure/MediatecaPaths.cs",
+      "lineNumber": 14,
+      "lineText": "    public const string HomeVariable = \"MEDIATECA_HOME\";",
+      "resultDataId": 131579570564,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'query'.",
+      "filePath": "tests/Mediateca.Tests/TelegramTests.cs",
+      "lineNumber": 282,
+      "lineText": "        public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579575724,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1186",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Add a nested comment explaining why this method is empty, throw a 'NotSupportedException' or complete the implementation.",
+      "filePath": "tests/Mediateca.Ui.Tests/ViewModelTests.cs",
+      "lineNumber": 19,
+      "lineText": "        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)",
+      "resultDataId": 131579575726,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Backup/GoogleDriveBackupTarget.cs",
+      "lineNumber": 11,
+      "lineText": "    public const string ClientCredentialVariableName = \"MEDIATECA_GDRIVE_CLIENT_SECRET\";",
+      "resultDataId": 131579570408,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "Agentlinter_security_no-pii-exposure",
+        "severityLevel": "High",
+        "category": "Security",
+        "subCategory": "InsecureStorage"
+      },
+      "message": "Potential PII: email address found ÔÇö \"developer@lightyagami.dev\"",
+      "filePath": "SECURITY.md",
+      "lineNumber": 14,
+      "lineText": "oppure scrivere a <developer@lightyagami.dev>.",
+      "resultDataId": 131579570464,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 63,
+      "lineText": "    public TmdbClient(HttpClient httpClient, TmdbOptions? options = null)",
+      "resultDataId": 131579570558,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 23,
+      "lineText": "    public const string ApiHost = \"api.themoviedb.org\";",
+      "resultDataId": 131579570589,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Mtproto/TelegramMediaSource.cs",
+      "lineNumber": 67,
+      "lineText": "    public async Task<ImportSummary> ImportChannelAsync(string username, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570591,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Telegram/TelegramModels.cs",
+      "lineNumber": 25,
+      "lineText": "    public const int DefaultTimeoutSeconds = 30;",
+      "resultDataId": 131579570376,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Backup/GoogleDriveBackupTarget.cs",
+      "lineNumber": 64,
+      "lineText": "    public async Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570403,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/ScraperTests.cs",
+      "lineNumber": 177,
+      "lineText": "        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)",
+      "resultDataId": 131579575727,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Backup/GoogleDriveBackupTarget.cs",
+      "lineNumber": 55,
+      "lineText": "    public GoogleDriveBackupTarget(HttpClient httpClient, GoogleDriveOptions options, LocalBackupTarget? local = null)",
+      "resultDataId": 131579570405,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/ScraperModels.cs",
+      "lineNumber": 111,
+      "lineText": "    public static Uri? Poster(string? path, string size = PosterSize) => Build(path, size);",
+      "resultDataId": 131579570553,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Backup/BackupModels.cs",
+      "lineNumber": 47,
+      "lineText": "    Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570410,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 51,
+      "lineText": "    public async Task<BotIdentity?> GetMeAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570356,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'cancellationToken'.",
+      "filePath": "tests/Mediateca.Tests/BotUserTests.cs",
+      "lineNumber": 145,
+      "lineText": "        public Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579571991,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Ui/Services/UiOptions.cs",
+      "lineNumber": 5,
+      "lineText": "    public const string SectionName = \"Ui\";",
+      "resultDataId": 131579571990,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Backup/GoogleDriveBackupTarget.cs",
+      "lineNumber": 10,
+      "lineText": "    public const string ClientIdVariable = \"MEDIATECA_GDRIVE_CLIENT_ID\";",
+      "resultDataId": 131579570406,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'state'.",
+      "filePath": "tests/Mediateca.Tests/TransferTests.cs",
+      "lineNumber": 13,
+      "lineText": "        public IDisposable BeginScope<TState>(TState state) where TState : notnull => Scope.Instance;",
+      "resultDataId": 131579575729,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/ICatalogSource.cs",
+      "lineNumber": 9,
+      "lineText": "    Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570378,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 62,
+      "lineText": "    Write-Host '--- WebDAV PROPFIND con Basic (atteso 207) ---'",
+      "resultDataId": 131579568968,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Data/LocalImportService.cs",
+      "lineNumber": 17,
+      "lineText": "    public Task<ImportReport> ImportFolderAsync(string folder, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570574,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/ViewModels/MainWindowViewModel.cs",
+      "lineNumber": 141,
+      "lineText": "    public async Task LoadAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579571984,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 56,
+      "lineText": "    Write-Host '--- WebDAV PROPFIND senza Basic (atteso 401) ---'",
+      "resultDataId": 131579568976,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 48,
+      "lineText": "    Write-Host (\"status {0}: {1}\" -f [int]$items.StatusCode, $items.Content.ReadAsStringAsync().GetAwaiter().GetResult())",
+      "resultDataId": 131579568970,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Mtproto/TelegramMediaSource.cs",
+      "lineNumber": 157,
+      "lineText": "    public async Task<MediaItem> UploadAsync(long channelId, string filePath, string? caption = null, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570557,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 68,
+      "lineText": "    Write-Host (\"status {0}, DAV {1}, xml {2} byte\" -f [int]$response.StatusCode, ($response.Headers.GetValues('DAV') -join ','), $body.Length)",
+      "resultDataId": 131579568972,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Telegram/TelegramModels.cs",
+      "lineNumber": 19,
+      "lineText": "    public const string ApiHost = \"api.telegram.org\";",
+      "resultDataId": 131579570358,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 60,
+      "lineText": "    Write-Host (\"status {0}\" -f [int]$response.StatusCode)",
+      "resultDataId": 131579568973,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "Semgrep_codacy.yaml.security.hard-coded-tokens",
+        "severityLevel": "Error",
+        "category": "Security",
+        "subCategory": "Cryptography"
+      },
+      "message": "Hardcoded tokens are a security risk.",
+      "filePath": ".github/workflows/sbom.yml",
+      "lineNumber": 11,
+      "lineText": "  id-token: write",
+      "resultDataId": 131579571992,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/SampleCatalogSource.cs",
+      "lineNumber": 28,
+      "lineText": "    public Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570341,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 24,
+      "lineText": "Write-Host '--- database e catalogo ---'",
+      "resultDataId": 131579568975,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 29,
+      "lineText": "    public TelegramBotClient(HttpClient httpClient, TelegramOptions? options = null)",
+      "resultDataId": 131579570367,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 40,
+      "lineText": "    Write-Host '--- /health ---'",
+      "resultDataId": 131579568974,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 54,
+      "lineText": "    Write-Host (\"status {0}\" -f [int]$denied.StatusCode)",
+      "resultDataId": 131579568966,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Core/Abstractions/MediatecaSettings.cs",
+      "lineNumber": 12,
+      "lineText": "    public const int MaxPort = 65535;",
+      "resultDataId": 131579570404,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'sender'.",
+      "filePath": "src/Mediateca.Ui/Views/MainWindow.axaml.cs",
+      "lineNumber": 59,
+      "lineText": "    private static void OnThemeChanged(object? sender, Avalonia.Styling.ThemeVariant variant)",
+      "resultDataId": 131579571982,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 44,
+      "lineText": "    Write-Host '--- /api/items con token ---'",
+      "resultDataId": 131579568964,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 69,
+      "lineText": "    if ($body.Length -gt 0) { Write-Host $body.Substring(0, [Math]::Min(300, $body.Length)) }",
+      "resultDataId": 131579568969,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotPool.cs",
+      "lineNumber": 40,
+      "lineText": "    public async Task<T> ExecuteAsync<T>(Func<TelegramBotClient, CancellationToken, Task<T>> action, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570372,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 76,
+      "lineText": "    public static TmdbClient CreateDefault(TmdbOptions? options = null) =>",
+      "resultDataId": 131579570583,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S1172",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Remove this unused method parameter 'state'.",
+      "filePath": "src/Mediateca.Ui/Services/LogBuffer.cs",
+      "lineNumber": 52,
+      "lineText": "        public IDisposable? BeginScope<TState>(TState state)",
+      "resultDataId": 131579570366,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/BotAdapters.cs",
+      "lineNumber": 51,
+      "lineText": "    public Task<BotUser> TouchAsync(long userId, string? username, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570361,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/ViewModels/CatalogViewModel.cs",
+      "lineNumber": 85,
+      "lineText": "    public async Task LoadAsync(CancellationToken cancellationToken = default)",
+      "resultDataId": 131579571989,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/BotAdapters.cs",
+      "lineNumber": 11,
+      "lineText": "    public Task<IReadOnlyList<CatalogHit>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570344,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramDtos.cs",
+      "lineNumber": 52,
+      "lineText": "    Task<IReadOnlyList<BotUser>> ListAsync(int limit, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570353,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Core/Security/PasswordHasher.cs",
+      "lineNumber": 21,
+      "lineText": "    public static string Hash(string password, int iterations = DefaultIterations)",
+      "resultDataId": 131579570560,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 38,
+      "lineText": "    if (-not $ready) { Write-Host \"server non pronto, log:\"; Get-Content $log -ErrorAction SilentlyContinue; throw 'server non in ascolto' }",
+      "resultDataId": 131579568977,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/TmdbClient.cs",
+      "lineNumber": 90,
+      "lineText": "    public Task<IReadOnlyList<MediaCandidate>> SearchSeriesAsync(string query, int? year = null, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570590,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/ScraperRegistry.cs",
+      "lineNumber": 32,
+      "lineText": "    Task<MediaDetails?> DetailsAsync(MediaKind kind, string id, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570568,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Backup/LocalBackupTarget.cs",
+      "lineNumber": 44,
+      "lineText": "    public Task<BackupResult> CreateAsync(string sourceDirectory, string destinationDirectory, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570401,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Media/ScraperModels.cs",
+      "lineNumber": 105,
+      "lineText": "    public const string PosterSize = \"w500\";",
+      "resultDataId": 131579570575,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/BotAdapters.cs",
+      "lineNumber": 54,
+      "lineText": "    public Task<bool> SetRoleAsync(long userId, BotUserRole role, CancellationToken cancellationToken = default) =>",
+      "resultDataId": 131579570346,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Mtproto/TelegramMediaSource.cs",
+      "lineNumber": 14,
+      "lineText": "    public const string SectionName = \"Mtproto\";",
+      "resultDataId": 131579570588,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Server/CompositeMediaFileSource.cs",
+      "lineNumber": 7,
+      "lineText": "    public async Task<MediaStream?> OpenReadAsync(Core.Domain.MediaItem item, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570593,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2339",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Change this constant to a 'static' read-only property.",
+      "filePath": "src/Mediateca.Backup/GoogleDriveBackupTarget.cs",
+      "lineNumber": 12,
+      "lineText": "    public const string RefreshTokenVariable = \"MEDIATECA_GDRIVE_REFRESH_TOKEN\";",
+      "resultDataId": 131579570413,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "Lizard_file-nloc-medium",
+        "severityLevel": "Warning",
+        "category": "Complexity"
+      },
+      "message": "File tests/Mediateca.Ui.Tests/packages.lock.json has 514 non-comment lines of code",
+      "filePath": "tests/Mediateca.Ui.Tests/packages.lock.json",
+      "lineNumber": 1,
+      "lineText": "{",
+      "resultDataId": 131579568445,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 50,
+      "lineText": "    Write-Host '--- /api/items senza token (atteso 401) ---'",
+      "resultDataId": 131579568965,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Server/MediaFileSource.cs",
+      "lineNumber": 10,
+      "lineText": "    Task<MediaStream?> OpenReadAsync(MediaItem item, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570585,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 73,
+      "lineText": "    Write-Host '--- log del server ---'",
+      "resultDataId": 131579568967,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "psscriptanalyzer_psavoidusingwritehost",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "File 'smoke.ps1' uses Write-Host. Avoid using Write-Host because it might not work in all hosts, does not work when there is no host, and (prior to PS 5.0) cannot be suppressed, captured, or redirected. Instead, use Write-Output, Write-Verbose, or Write-Information.",
+      "filePath": "tools/smoke.ps1",
+      "lineNumber": 42,
+      "lineText": "    Write-Host (\"status {0}: {1}\" -f [int]$health.StatusCode, $health.Content.ReadAsStringAsync().GetAwaiter().GetResult())",
+      "resultDataId": 131579568971,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/MusicBrainzScraper.cs",
+      "lineNumber": 12,
+      "lineText": "    public async Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year = null, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570582,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Media/ScraperRegistry.cs",
+      "lineNumber": 26,
+      "lineText": "    Task<IReadOnlyList<MediaCandidate>> SearchAsync(MediaKind kind, string query, int? year = null, CancellationToken cancellationToken = default);",
+      "resultDataId": 131579570576,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "Lizard_file-nloc-medium",
+        "severityLevel": "Warning",
+        "category": "Complexity"
+      },
+      "message": "File tests/Mediateca.Tests/HttpServerTests.cs has 651 non-comment lines of code",
+      "filePath": "tests/Mediateca.Tests/HttpServerTests.cs",
+      "lineNumber": 1,
+      "lineText": "using System.IO;",
+      "resultDataId": 131579568446,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Telegram/TelegramBotClient.cs",
+      "lineNumber": 162,
+      "lineText": "    public async Task<IReadOnlyList<BotUpdate>> GetUpdatesAsync(int offset = 0, int limit = 100, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579570377,
+      "falsePositiveThreshold": 80
+    },
+    {
+      "patternInfo": {
+        "id": "SonarCSharp_S2360",
+        "severityLevel": "Warning",
+        "category": "BestPractice"
+      },
+      "message": "Use the overloading mechanism instead of the optional parameters.",
+      "filePath": "src/Mediateca.Ui/Services/SqliteCatalogSource.cs",
+      "lineNumber": 22,
+      "lineText": "    public Task<IReadOnlyList<CatalogRow>> SearchAsync(string query, int limit, CancellationToken cancellationToken = default)",
+      "resultDataId": 131579571983,
+      "falsePositiveThreshold": 80
+    }
+  ]
+}

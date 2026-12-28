@@ -1,0 +1,9 @@
+npm warn exec The following package was not found and will be installed: vitest@5.1.2
+
+ RUN  v5.1.2 E:/repo/mediateca-oss
+
+No test files found, exiting with code 1
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+

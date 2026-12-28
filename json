@@ -1,0 +1,10 @@
+Analysis complete: 0 issues found
+0 tools ran in 56s 340ms
+
+
+Pipeline timing:
+  Availability checks    39s 494ms
+  File discovery         4s 143ms
+  File routing & config  0ms
+  Tool execution         1ms
+  Other                  12s 702ms
