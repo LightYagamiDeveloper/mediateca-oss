@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Installa .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -66,14 +68,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Installa .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: 11.0.x
 
+      - name: Ripristino dei pacchetti
+        run: dotnet restore tests/Mediateca.Tests/Mediateca.Tests.csproj --locked-mode
+
       - name: Compilazione
-        run: dotnet build tests/Mediateca.Tests/Mediateca.Tests.csproj -c Release
+        run: dotnet build tests/Mediateca.Tests/Mediateca.Tests.csproj --no-restore -c Release
 
       - name: Test
         run: dotnet test tests/Mediateca.Tests/Mediateca.Tests.csproj --no-build -c Release

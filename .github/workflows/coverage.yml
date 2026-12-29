@@ -52,9 +52,12 @@ jobs:
           /d:sonar.host.url="https://sonarcloud.io"
           /d:sonar.cs.opencover.reportsPaths="coverage-results/**/*.opencover.*.xml"
 
+      - name: Ripristino dei pacchetti
+        run: dotnet restore Mediateca.slnx --locked-mode
+
       - name: Compilazione e test con copertura
         run: |
-          dotnet build Mediateca.slnx -c Release
+          dotnet build Mediateca.slnx --no-restore -c Release
           dotnet test Mediateca.slnx --no-build -c Release --results-directory coverage-results --results-directory-layout per-module -- --coverlet --coverlet-output-format opencover --coverlet-file-prefix coverage
 
       - name: Pubblica analisi
