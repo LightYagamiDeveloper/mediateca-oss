@@ -29,6 +29,7 @@ public sealed class LogBuffer : ILoggerProvider
 
     public void Dispose()
     {
+        GC.SuppressFinalize(this);
     }
 
     private void Add(DateTimeOffset at, string level, string message)
