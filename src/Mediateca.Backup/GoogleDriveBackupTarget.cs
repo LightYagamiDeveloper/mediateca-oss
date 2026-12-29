@@ -7,10 +7,10 @@ namespace Mediateca.Backup;
 
 public sealed record GoogleDriveOptions
 {
-    public const string ClientIdVariable = "MEDIATECA_GDRIVE_CLIENT_ID";
-    public const string ClientCredentialVariableName = "MEDIATECA_GDRIVE_CLIENT_SECRET";
-    public const string RefreshTokenVariable = "MEDIATECA_GDRIVE_REFRESH_TOKEN";
-    public const string FolderIdVariable = "MEDIATECA_GDRIVE_FOLDER_ID";
+    public static string ClientIdVariable { get; } = "MEDIATECA_GDRIVE_CLIENT_ID";
+    public static string ClientCredentialVariableName { get; } = "MEDIATECA_GDRIVE_CLIENT_SECRET";
+    public static string RefreshTokenVariable { get; } = "MEDIATECA_GDRIVE_REFRESH_TOKEN";
+    public static string FolderIdVariable { get; } = "MEDIATECA_GDRIVE_FOLDER_ID";
 
     public string ClientId { get; init; } = string.Empty;
 

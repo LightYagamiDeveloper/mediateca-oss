@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "startedAt": "2026-12-28T11:54:37.612Z",
+    "completedAt": "2026-12-28T11:57:31.062Z",
+    "durationMs": 173450,
+    "repositoryRoot": "D:\\repo\\mediateca-oss",
+    "executionMode": "standard",
+    "phaseTimings": {
+      "availabilityMs": 60333,
+      "fileDiscoveryMs": 30331,
+      "fileRoutingMs": 15,
+      "toolExecutionMs": 81654,
+      "installMs": 0,
+      "toolUpdateMs": 1
+    }
+  },
+  "capability": {
+    "ready": [
+      {
+        "toolId": "jackson",
+        "displayName": "Jackson Linter",
+        "version": "1.0.0",
+        "installation": "bundled",
+        "runner": "local",
+        "filesRouted": 18,
+        "configSource": "codacy"
+      },
+      {
+        "toolId": "Trivy",
+        "displayName": "Trivy",
+        "version": "0.77.0",
+        "installation": "global",
+        "runner": "local",
+        "expectedVersion": "0.74.0",
+        "filesRouted": 200,
+        "configSource": "codacy"
+      },
+      {
+        "toolId": "Semgrep",
+        "displayName": "Opengrep",
+        "version": "1.33.1",
+        "installation": "codacy",
+        "runner": "local",
+        "filesRouted": 137,
+        "configSource": "codacy"
+      },
+      {
+        "toolId": "spectral",
+        "displayName": "Spectral",
+        "version": "1.23.1",
+        "installation": "codacy",
+        "runner": "local",
+        "filesRouted": 35,
+        "configSource": "codacy"
+      },
+      {
+        "toolId": "Lizard",
+        "displayName": "Lizard",
+        "version": "1.26.1",
+        "installation": "codacy",
+        "runner": "local",
+        "filesRouted": 77,
+        "configSource": "codacy"
+      }
+    ],
+    "unavailable": [
+      {
+        "toolId": "Checkov",
+        "displayName": "Checkov",
+        "reason": "Availability check failed: checkAvailability timed out after 1m"
+      },
+      {
+        "toolId": "psscriptanalyzer",
+        "displayName": "PSScriptAnalyzer",
+        "reason": "No local analyzer (configured on Codacy Cloud)",
+        "availableVia": "cloud"
+      },
+      {
+        "toolId": "SonarCSharp",
+        "displayName": "SonarC#",
+        "reason": "No local analyzer (configured on Codacy Cloud)",
+        "availableVia": "cloud"
+      }
+    ],
+    "checkedAt": "2026-12-28T11:55:39.058Z"
+  },
+  "issues": [],
+  "errors": [
+    {
+      "toolId": "Semgrep",
+      "phase": "toolInvoke",
+      "kind": "PartialParsing",
+      "message": "Syntax error When parsing a snippet as Bash for metavariable-pattern in rule 'yaml.github-actions.security.curl-eval.curl-eval', `dotnet list package --vulnerable --include-transitive if ($L…` was une…",
+      "level": "warning",
+      "filePath": ".github\\workflows\\ci.yml",
+      "fileNotAnalyzed": true
+    }
+  ],
+  "toolResults": [
+    {
+      "toolId": "jackson",
+      "status": "success",
+      "issueCount": 0,
+      "errorCount": 0,
+      "durationMs": 11688,
+      "filesAnalyzed": 18
+    },
+    {
+      "toolId": "Trivy",
+      "status": "success",
+      "issueCount": 0,
+      "errorCount": 0,
+      "durationMs": 81637,
+      "filesAnalyzed": 200
+    },
+    {
+      "toolId": "Semgrep",
+      "status": "success",
+      "issueCount": 0,
+      "errorCount": 1,
+      "durationMs": 81649,
+      "filesAnalyzed": 137
+    },
+    {
+      "toolId": "spectral",
+      "status": "success",
+      "issueCount": 0,
+      "errorCount": 0,
+      "durationMs": 2292,
+      "filesAnalyzed": 35
+    },
+    {
+      "toolId": "Lizard",
+      "status": "success",
+      "issueCount": 0,
+      "errorCount": 0,
+      "durationMs": 24186,
+      "filesAnalyzed": 77
+    }
+  ]
+}

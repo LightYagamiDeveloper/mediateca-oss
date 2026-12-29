@@ -8,9 +8,9 @@ public sealed record ImportReport(int Added, int Skipped, long Bytes, int Alread
 
 public sealed class LocalImportService(MediatecaDatabase database)
 {
-    public const long LocalChannelId = -1;
+    public static long LocalChannelId { get; } = -1;
 
-    public const string LocalChannelTitle = "Import locale";
+    public static string LocalChannelTitle { get; } = "Import locale";
 
     private readonly SqliteMediaStore _store = new(database);
 

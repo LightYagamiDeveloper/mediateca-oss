@@ -10,12 +10,17 @@ public sealed record LogEntry(DateTimeOffset At, string Level, string Message)
 
 public sealed class LogBuffer : ILoggerProvider
 {
-    public const int DefaultCapacity = 500;
+    public static int DefaultCapacity { get; } = 500;
 
     private readonly Lock _gate = new();
     private readonly Queue<LogEntry> _entries = new();
 
-    public LogBuffer(int capacity = DefaultCapacity)
+    public LogBuffer()
+        : this(DefaultCapacity)
+    {
+    }
+
+    public LogBuffer(int capacity)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(capacity, 1);
         Capacity = capacity;
@@ -29,6 +34,7 @@ public sealed class LogBuffer : ILoggerProvider
 
     public void Dispose()
     {
+        // Nessuna risorsa non gestita: serve solo a soddisfare il contratto ILoggerProvider.
         GC.SuppressFinalize(this);
     }
 
@@ -51,12 +57,21 @@ public sealed class LogBuffer : ILoggerProvider
     private sealed class BufferLogger(LogBuffer buffer) : ILogger
     {
         public IDisposable? BeginScope<TState>(TState state)
-            where TState : notnull => null;
+            where TState : notnull
+        {
+            _ = state;
+            return null;
+        }
 
-        public bool IsEnabled(LogLevel logLevel) => true;
+        public bool IsEnabled(LogLevel logLevel)
+        {
+            _ = logLevel;
+            return true;
+        }
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {
+            _ = eventId;
             if (exception is not null)
             {
                 buffer.Add(DateTimeOffset.Now, logLevel.ToString(), formatter(state, exception) + " | " + exception.Message);

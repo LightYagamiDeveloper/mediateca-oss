@@ -13,7 +13,7 @@ namespace Mediateca.Data;
 public sealed class MediatecaDatabase
 {
     /// <summary>Versione dello schema attesa dal codice.</summary>
-    public const int SchemaVersion = 3;
+    public static int SchemaVersion { get; } = 3;
 
     private readonly string _path;
 
@@ -105,13 +105,13 @@ public sealed class MediatecaDatabase
     }
 
     /// <summary>Esegue <c>PRAGMA integrity_check</c> e restituisce l'esito.</summary>
-    public bool CheckIntegrity(out string detail)
+    public (bool IsOk, string Detail) CheckIntegrity()
     {
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText = "PRAGMA integrity_check;";
-        detail = Convert.ToString(command.ExecuteScalar()) ?? "";
-        return string.Equals(detail, "ok", StringComparison.OrdinalIgnoreCase);
+        var detail = Convert.ToString(command.ExecuteScalar()) ?? "";
+        return (string.Equals(detail, "ok", StringComparison.OrdinalIgnoreCase), detail);
     }
 
     private static int ReadUserVersion(SqliteConnection connection)
@@ -125,6 +125,6 @@ public sealed class MediatecaDatabase
 /// <summary>Numero di migrazioni disponibili, una per versione dello schema.</summary>
 public static class Migrations
 {
-    public const int Count = 3;
+    public static int Count { get; } = 3;
 }
 

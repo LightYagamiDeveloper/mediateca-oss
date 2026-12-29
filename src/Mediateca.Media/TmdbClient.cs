@@ -17,16 +17,16 @@ namespace Mediateca.Media;
 public sealed record TmdbOptions
 {
     /// <summary>Variabile d'ambiente da cui leggere la chiave quando non è passata.</summary>
-    public const string CredentialVariableName = "MEDIATECA_TMDB_API_KEY";
+    public static string CredentialVariableName { get; } = "MEDIATECA_TMDB_API_KEY";
 
     /// <summary>Host predefinito delle API v3.</summary>
-    public const string ApiHost = "api.themoviedb.org";
+    public static string ApiHost { get; } = "api.themoviedb.org";
 
     /// <summary>Indirizzo predefinito delle API v3, composto senza URI assoluti hardcoded.</summary>
     public static Uri DefaultBaseUrl { get; } = new UriBuilder(Uri.UriSchemeHttps, ApiHost, -1, "/3").Uri;
 
     /// <summary>Lingua predefinita delle risposte.</summary>
-    public const string DefaultLanguage = "it-IT";
+    public static string DefaultLanguage { get; } = "it-IT";
 
     /// <summary>Chiave API, presa dalla variabile <see cref="CredentialVariableName"/> se non specificata.</summary>
     public string ApiKey { get; init; } = Environment.GetEnvironmentVariable(CredentialVariableName)?.Trim() ?? string.Empty;

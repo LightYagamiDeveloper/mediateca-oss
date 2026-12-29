@@ -58,6 +58,7 @@ public partial class MainWindow : Window
 
     private static void OnThemeChanged(object? sender, Avalonia.Styling.ThemeVariant variant)
     {
+        _ = sender;
         if (Application.Current is not null)
         {
             Application.Current.RequestedThemeVariant = variant;

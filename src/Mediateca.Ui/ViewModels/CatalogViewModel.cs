@@ -80,7 +80,11 @@ public partial class CatalogViewModel : ObservableObject
 
     public string ChannelsText => $"{_all.Select(row => row.Channel).Distinct().Count()} canali";
 
-    partial void OnSearchChanged(string value) => ScheduleSearch();
+    partial void OnSearchChanged(string value)
+    {
+        _ = value;
+        ScheduleSearch();
+    }
 
     public async Task LoadAsync(CancellationToken cancellationToken = default)
     {

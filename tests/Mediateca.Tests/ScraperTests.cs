@@ -149,6 +149,7 @@ public sealed class ScraperTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            _ = cancellationToken;
             LastUrl = request.RequestUri;
             const string json = """{"results":[{"id":1,"title":"FilmNotte","release_date":"2021-05-01"}]}""";
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
@@ -162,6 +163,7 @@ public sealed class ScraperTests
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            _ = cancellationToken;
             const string json = """{"recordings":[{"id":"","title":""}]}""";
             return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
             {
@@ -176,6 +178,7 @@ public sealed class ScraperTests
 
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
+            _ = cancellationToken;
             LastUrl = request.RequestUri;
             var json = """
                 {"created":"2020-01-01T00:00:00Z","count":1,"offset":0,

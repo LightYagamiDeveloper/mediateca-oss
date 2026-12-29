@@ -11,7 +11,7 @@ namespace Mediateca.Core.Infrastructure;
 public sealed class MediatecaPaths
 {
     /// <summary>Variabile che sostituisce la radice dati.</summary>
-    public const string HomeVariable = "MEDIATECA_HOME";
+    public static string HomeVariable { get; } = "MEDIATECA_HOME";
 
     /// <summary>Crea i percorsi a partire da una radice esplicita.</summary>
     public MediatecaPaths(string root)

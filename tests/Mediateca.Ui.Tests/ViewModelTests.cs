@@ -10,23 +10,33 @@ namespace Mediateca.Ui.Tests;
 
 public class ViewModelTests
 {
+    private sealed class NoopScope : IDisposable
+    {
+        internal static readonly NoopScope Instance = new();
+
+        public void Dispose()
+        {
+            // Scope no-op per i test.
+        }
+    }
+
     private sealed class AlwaysEnabledLogger<T> : ILogger<T>
     {
-        public IDisposable BeginScope<TState>(TState state) where TState : notnull => Scope.Instance;
+        public IDisposable BeginScope<TState>(TState state) where TState : notnull
+        {
+            _ = state;
+            return NoopScope.Instance;
+        }
 
-        public bool IsEnabled(LogLevel logLevel) => true;
+        public bool IsEnabled(LogLevel logLevel)
+        {
+            _ = logLevel;
+            return true;
+        }
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {
-        }
-
-        private sealed class Scope : IDisposable
-        {
-            internal static readonly Scope Instance = new();
-
-            public void Dispose()
-            {
-            }
+            // Logger di test: nessuna emissione richiesta.
         }
     }
 

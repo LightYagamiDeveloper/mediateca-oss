@@ -60,7 +60,7 @@ public sealed record ServerOptions
 public static class MediatecaServer
 {
     /// <summary>Percorso dell'area WebDAV.</summary>
-    public const string DavPrefix = "/dav";
+    public static string DavPrefix { get; } = "/dav";
 
     /// <summary>Cookie HttpOnly usato dalla miniapp per conservare il token API dopo il POST.</summary>
     internal const string TokenCookie = "mediateca_token";

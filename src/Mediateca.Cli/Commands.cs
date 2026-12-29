@@ -30,7 +30,7 @@ internal static class Commands
 
         var database = new MediatecaDatabase(paths.DatabasePath);
         var version = database.Migrate();
-        var healthy = database.CheckIntegrity(out var detail);
+        var (healthy, detail) = database.CheckIntegrity();
 
         Console.WriteLine($"database : {paths.DatabasePath}");
         Console.WriteLine($"schema   : {version}");

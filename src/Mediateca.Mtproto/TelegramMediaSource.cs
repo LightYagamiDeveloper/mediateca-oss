@@ -11,7 +11,7 @@ namespace Mediateca.Mtproto;
 
 public sealed class MtprotoOptions
 {
-    public const string SectionName = "Mtproto";
+    public static string SectionName { get; } = "Mtproto";
 
     public int ApiId { get; set; }
 
@@ -183,7 +183,12 @@ public sealed class TelegramMediaSource : IMediaFileSource, IAsyncDisposable
         Log.FileUploaded(_logger, file.Name, channel.Title);
         return item;
 
-        void Progress(long sent, long total) => cancellationToken.ThrowIfCancellationRequested();
+        void Progress(long sent, long total)
+        {
+            _ = sent;
+            _ = total;
+            cancellationToken.ThrowIfCancellationRequested();
+        }
     }
 
     public async Task<int> ImportAddressBookAsync(CancellationToken cancellationToken = default)
@@ -299,7 +304,12 @@ public sealed class TelegramMediaSource : IMediaFileSource, IAsyncDisposable
 
             await download.WaitAsync(cancellationToken).ConfigureAwait(false);
 
-            void Progress(long sent, long total) => cancellationToken.ThrowIfCancellationRequested();
+            void Progress(long sent, long total)
+        {
+            _ = sent;
+            _ = total;
+            cancellationToken.ThrowIfCancellationRequested();
+        }
         }
 
         File.Move(temporary, destination, overwrite: true);
